@@ -1,0 +1,1376 @@
+{
+  "key": "mousepad-x11",
+  "app": "Mousepad 0.6.1 — installed desktop text editor",
+  "backend": "x11",
+  "backend_label": "atspi+x11",
+  "app_name": "mousepad",
+  "app_pid": 8538,
+  "isolation": "private Xvfb X server 127.0.0.1:80 over loopback TCP; no WSLg window; xdotool/xwd only on this display",
+  "goal": "Replace the real Mousepad draft, append a signed line with xdotool, then open File with a click and Save.",
+  "started_at": "2026-12-23T23:17:53+0200",
+  "coordinate_space": "atspi_x11_screen_coords",
+  "frame_width": 900,
+  "frame_height": 620,
+  "origin_x": 140,
+  "origin_y": 90,
+  "initial_frame": {
+    "id": "screen-085fbe441090",
+    "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231743-63543.png",
+    "width": 900,
+    "height": 620,
+    "sha256": "085fbe441090db20df20014a3fbb020e543acc1234b64fdaec4488e1f4317417",
+    "format": "png",
+    "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+    "is_primary": false,
+    "origin_x": 140,
+    "origin_y": 90,
+    "frame": "docs/showcase/real/raw/mousepad-x11/frames/00-initial.png",
+    "filename": "00-initial.png"
+  },
+  "final_frame": {
+    "id": "screen-869fbf678be6",
+    "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231753-73766.png",
+    "width": 900,
+    "height": 620,
+    "sha256": "869fbf678be629eb0494d50a22c24ae9b8e38675eadb608ded77046410229687",
+    "format": "png",
+    "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+    "is_primary": false,
+    "origin_x": 140,
+    "origin_y": 90,
+    "frame": "docs/showcase/real/raw/mousepad-x11/frames/07-07-invoke-save.png",
+    "filename": "07-07-invoke-save.png"
+  },
+  "state_initial": {
+    "window_title": "/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+    "title_modified": false,
+    "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+    "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+    "buffer_matches_disk": true,
+    "buffer_chars": 297,
+    "buffer_lines": 10,
+    "disk_chars": 297,
+    "disk_bytes": 297
+  },
+  "state_final": {
+    "window_title": "/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+    "title_modified": false,
+    "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+    "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+    "buffer_matches_disk": true,
+    "buffer_chars": 786,
+    "buffer_lines": 23,
+    "disk_chars": 786,
+    "disk_bytes": 788
+  },
+  "expected_final_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+  "final_disk_matches_expected": true,
+  "buffer_matches_expected": true,
+  "steps": [
+    {
+      "index": 1,
+      "label": "01-focus-buffer",
+      "spec": {
+        "kind": "focus",
+        "target_role": "text"
+      },
+      "action": {
+        "kind": "focus",
+        "target_id": "n0281",
+        "button": "left",
+        "ms": 0
+      },
+      "surface": "AT-SPI semantic",
+      "ok": true,
+      "executed": true,
+      "message": "requested AT-SPI focus on n0281",
+      "duration_ms": 831.7,
+      "target": {
+        "id": "n0281",
+        "role": "text",
+        "name": "",
+        "bounds": {
+          "x": 141,
+          "y": 118,
+          "w": 898,
+          "h": 589
+        },
+        "actions": [],
+        "editable": true,
+        "focused": true
+      },
+      "verification": {
+        "policy": {
+          "decision": "allow",
+          "reason": "semantic action on current non-sensitive showing node",
+          "target_id": "n0281",
+          "target_role": "text",
+          "target_name": ""
+        },
+        "native_return": true,
+        "snapshot_before": "snap-318b1fe68219",
+        "snapshot_after": "snap-16b0a1f2ed85",
+        "node_count_before": 284,
+        "node_count_after": 284,
+        "focused_before": "n0281",
+        "focused_after": "n0281",
+        "warnings_after": [],
+        "target_present_after": true,
+        "value_before": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "value_after": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "states_before": [
+          "editable",
+          "enabled",
+          "focusable",
+          "focused",
+          "has tooltip",
+          "multi line",
+          "sensitive",
+          "showing",
+          "visible"
+        ],
+        "states_after": [
+          "editable",
+          "enabled",
+          "focusable",
+          "focused",
+          "has tooltip",
+          "multi line",
+          "sensitive",
+          "showing",
+          "visible"
+        ],
+        "name_before": "",
+        "name_after": "",
+        "changed_node_ids": [],
+        "changed_count": 0,
+        "focus_confirmed": true,
+        "focus_state_reported": true
+      },
+      "changed": [],
+      "state_before": {
+        "window_title": "/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": false,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": true,
+        "buffer_chars": 297,
+        "buffer_lines": 10,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "state_after": {
+        "window_title": "/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": false,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": true,
+        "buffer_chars": 297,
+        "buffer_lines": 10,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "snapshot_before": "snap-318b1fe68219",
+      "snapshot_after": "snap-a6fe44077ebb",
+      "frame_before": {
+        "id": "screen-085fbe441090",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231743-63543.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "085fbe441090db20df20014a3fbb020e543acc1234b64fdaec4488e1f4317417",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/00-initial.png",
+        "filename": "00-initial.png"
+      },
+      "frame_after": {
+        "id": "screen-085fbe441090",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231744-64800.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "085fbe441090db20df20014a3fbb020e543acc1234b64fdaec4488e1f4317417",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/01-01-focus-buffer.png",
+        "filename": "01-01-focus-buffer.png"
+      }
+    },
+    {
+      "index": 2,
+      "label": "02-set-document",
+      "spec": {
+        "kind": "set_text",
+        "target_role": "text",
+        "text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu."
+      },
+      "action": {
+        "kind": "set_text",
+        "target_id": "n0281",
+        "text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.",
+        "button": "left",
+        "ms": 0
+      },
+      "surface": "AT-SPI semantic",
+      "ok": true,
+      "executed": true,
+      "message": "set editable text on n0281 (737 chars)",
+      "duration_ms": 858.2,
+      "target": {
+        "id": "n0281",
+        "role": "text",
+        "name": "",
+        "bounds": {
+          "x": 141,
+          "y": 118,
+          "w": 898,
+          "h": 589
+        },
+        "actions": [],
+        "editable": true,
+        "focused": true
+      },
+      "verification": {
+        "policy": {
+          "decision": "allow",
+          "reason": "semantic action on current non-sensitive showing node",
+          "target_id": "n0281",
+          "target_role": "text",
+          "target_name": ""
+        },
+        "native_return": true,
+        "snapshot_before": "snap-a6fe44077ebb",
+        "snapshot_after": "snap-604ff5f60740",
+        "node_count_before": 284,
+        "node_count_after": 284,
+        "focused_before": "n0281",
+        "focused_after": "n0281",
+        "warnings_after": [],
+        "target_present_after": true,
+        "value_before": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "value_after": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.",
+        "states_before": [
+          "editable",
+          "enabled",
+          "focusable",
+          "focused",
+          "has tooltip",
+          "multi line",
+          "sensitive",
+          "showing",
+          "visible"
+        ],
+        "states_after": [
+          "editable",
+          "enabled",
+          "focusable",
+          "focused",
+          "has tooltip",
+          "multi line",
+          "sensitive",
+          "showing",
+          "visible"
+        ],
+        "name_before": "",
+        "name_after": "",
+        "changed_node_ids": [
+          "n0001",
+          "n0014",
+          "n0017",
+          "n0027",
+          "n0281"
+        ],
+        "changed_count": 5,
+        "expected_text_prefix": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.",
+        "text_confirmed": true
+      },
+      "changed": [
+        {
+          "id": "n0001",
+          "role": "frame",
+          "name": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+          "bounds": {
+            "x": 140,
+            "y": 90,
+            "w": 900,
+            "h": 620
+          }
+        },
+        {
+          "id": "n0014",
+          "role": "menu item",
+          "name": "Save",
+          "bounds": null
+        },
+        {
+          "id": "n0017",
+          "role": "menu item",
+          "name": "Revert",
+          "bounds": null
+        },
+        {
+          "id": "n0027",
+          "role": "menu item",
+          "name": "Undo",
+          "bounds": null
+        },
+        {
+          "id": "n0281",
+          "role": "text",
+          "name": "",
+          "bounds": {
+            "x": 141,
+            "y": 118,
+            "w": 898,
+            "h": 589
+          }
+        }
+      ],
+      "state_before": {
+        "window_title": "/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": false,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": true,
+        "buffer_chars": 297,
+        "buffer_lines": 10,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "state_after": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 737,
+        "buffer_lines": 21,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "snapshot_before": "snap-a6fe44077ebb",
+      "snapshot_after": "snap-2acf4a5f6bc6",
+      "frame_before": {
+        "id": "screen-085fbe441090",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231744-64800.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "085fbe441090db20df20014a3fbb020e543acc1234b64fdaec4488e1f4317417",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/01-01-focus-buffer.png",
+        "filename": "01-01-focus-buffer.png"
+      },
+      "frame_after": {
+        "id": "screen-97b46ef10b58",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231746-66116.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "97b46ef10b583f70683ed746cdea5528103b692c9bf5fff58e140f98601e5dfb",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/02-02-set-document.png",
+        "filename": "02-02-set-document.png"
+      }
+    },
+    {
+      "index": 3,
+      "label": "03-caret-end",
+      "spec": {
+        "kind": "key",
+        "keys": "End"
+      },
+      "action": {
+        "kind": "key",
+        "button": "left",
+        "keys": "End",
+        "ms": 0
+      },
+      "surface": "pixel/keyboard fallback",
+      "ok": true,
+      "executed": true,
+      "message": "sent key chord End",
+      "duration_ms": 966.0,
+      "target": {
+        "id": "n0281",
+        "role": "text",
+        "name": "",
+        "bounds": {
+          "x": 141,
+          "y": 118,
+          "w": 898,
+          "h": 589
+        },
+        "actions": [],
+        "editable": true,
+        "focused": true
+      },
+      "verification": {
+        "policy": {
+          "decision": "allow",
+          "reason": "pixel/keyboard fallback explicitly enabled"
+        },
+        "snapshot_before": "snap-2acf4a5f6bc6",
+        "snapshot_after": "snap-6c3677758e56",
+        "node_count_before": 284,
+        "node_count_after": 284,
+        "focused_before": "n0281",
+        "focused_after": "n0281",
+        "warnings_after": [],
+        "changed_node_ids": [],
+        "changed_count": 0,
+        "observed_change": false
+      },
+      "changed": [],
+      "state_before": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 737,
+        "buffer_lines": 21,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "state_after": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 737,
+        "buffer_lines": 21,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "snapshot_before": "snap-2acf4a5f6bc6",
+      "snapshot_after": "snap-34c307e4de14",
+      "frame_before": {
+        "id": "screen-97b46ef10b58",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231746-66116.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "97b46ef10b583f70683ed746cdea5528103b692c9bf5fff58e140f98601e5dfb",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/02-02-set-document.png",
+        "filename": "02-02-set-document.png"
+      },
+      "frame_after": {
+        "id": "screen-be69f3b2a0df",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231747-67567.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "be69f3b2a0df9215dbc63ee2b774edd8fbfc70bbb5a908c2526a8a1b206f4012",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/03-03-caret-end.png",
+        "filename": "03-03-caret-end.png"
+      }
+    },
+    {
+      "index": 4,
+      "label": "04-insert-blank-lines",
+      "spec": {
+        "kind": "key",
+        "keys": "Return Return"
+      },
+      "action": {
+        "kind": "key",
+        "button": "left",
+        "keys": "Return Return",
+        "ms": 0
+      },
+      "surface": "pixel/keyboard fallback",
+      "ok": true,
+      "executed": true,
+      "message": "sent key chord Return Return",
+      "duration_ms": 991.0,
+      "target": {
+        "id": "n0281",
+        "role": "text",
+        "name": "",
+        "bounds": {
+          "x": 141,
+          "y": 118,
+          "w": 898,
+          "h": 589
+        },
+        "actions": [],
+        "editable": true,
+        "focused": true
+      },
+      "verification": {
+        "policy": {
+          "decision": "allow",
+          "reason": "pixel/keyboard fallback explicitly enabled"
+        },
+        "snapshot_before": "snap-34c307e4de14",
+        "snapshot_after": "snap-5f428f535735",
+        "node_count_before": 284,
+        "node_count_after": 284,
+        "focused_before": "n0281",
+        "focused_after": "n0281",
+        "warnings_after": [],
+        "changed_node_ids": [
+          "n0281"
+        ],
+        "changed_count": 1,
+        "observed_change": true
+      },
+      "changed": [
+        {
+          "id": "n0281",
+          "role": "text",
+          "name": "",
+          "bounds": {
+            "x": 141,
+            "y": 118,
+            "w": 898,
+            "h": 589
+          }
+        }
+      ],
+      "state_before": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 737,
+        "buffer_lines": 21,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "state_after": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\n",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 739,
+        "buffer_lines": 22,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "snapshot_before": "snap-34c307e4de14",
+      "snapshot_after": "snap-feec5b1cfe86",
+      "frame_before": {
+        "id": "screen-be69f3b2a0df",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231747-67567.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "be69f3b2a0df9215dbc63ee2b774edd8fbfc70bbb5a908c2526a8a1b206f4012",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/03-03-caret-end.png",
+        "filename": "03-03-caret-end.png"
+      },
+      "frame_after": {
+        "id": "screen-be69f3b2a0df",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231749-69106.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "be69f3b2a0df9215dbc63ee2b774edd8fbfc70bbb5a908c2526a8a1b206f4012",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/04-04-insert-blank-lines.png",
+        "filename": "04-04-insert-blank-lines.png"
+      }
+    },
+    {
+      "index": 5,
+      "label": "05-type-signature",
+      "spec": {
+        "kind": "type_text",
+        "text": "Signed: hybrid-ui-agent — X11 keyboard fallback"
+      },
+      "action": {
+        "kind": "type_text",
+        "text": "Signed: hybrid-ui-agent — X11 keyboard fallback",
+        "button": "left",
+        "ms": 0
+      },
+      "surface": "pixel/keyboard fallback",
+      "ok": true,
+      "executed": true,
+      "message": "typed 47 characters",
+      "duration_ms": 1214.3,
+      "target": {
+        "id": "n0281",
+        "role": "text",
+        "name": "",
+        "bounds": {
+          "x": 141,
+          "y": 118,
+          "w": 898,
+          "h": 589
+        },
+        "actions": [],
+        "editable": true,
+        "focused": true
+      },
+      "verification": {
+        "policy": {
+          "decision": "allow",
+          "reason": "pixel/keyboard fallback explicitly enabled"
+        },
+        "snapshot_before": "snap-feec5b1cfe86",
+        "snapshot_after": "snap-bf1a87897506",
+        "node_count_before": 284,
+        "node_count_after": 284,
+        "focused_before": "n0281",
+        "focused_after": "n0281",
+        "warnings_after": [],
+        "changed_node_ids": [
+          "n0281"
+        ],
+        "changed_count": 1,
+        "observed_change": true
+      },
+      "changed": [
+        {
+          "id": "n0281",
+          "role": "text",
+          "name": "",
+          "bounds": {
+            "x": 141,
+            "y": 118,
+            "w": 898,
+            "h": 589
+          }
+        }
+      ],
+      "state_before": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\n",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 739,
+        "buffer_lines": 22,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "state_after": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 786,
+        "buffer_lines": 23,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "snapshot_before": "snap-feec5b1cfe86",
+      "snapshot_after": "snap-c195d75d7173",
+      "frame_before": {
+        "id": "screen-be69f3b2a0df",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231749-69106.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "be69f3b2a0df9215dbc63ee2b774edd8fbfc70bbb5a908c2526a8a1b206f4012",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/04-04-insert-blank-lines.png",
+        "filename": "04-04-insert-blank-lines.png"
+      },
+      "frame_after": {
+        "id": "screen-b60e1e5b6851",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231750-70780.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "b60e1e5b685105a51e80b301fa2294194866d5543cffa82491124c0cce6ad241",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/05-05-type-signature.png",
+        "filename": "05-05-type-signature.png"
+      }
+    },
+    {
+      "index": 6,
+      "label": "06-click-file-menu",
+      "spec": {
+        "kind": "click",
+        "target_name": "File",
+        "target_role": "menu"
+      },
+      "action": {
+        "kind": "click",
+        "x": 159,
+        "y": 102,
+        "button": "left",
+        "ms": 0
+      },
+      "surface": "pixel/keyboard fallback",
+      "ok": true,
+      "executed": true,
+      "message": "clicked left at (159, 102)",
+      "duration_ms": 1220.7,
+      "target": {
+        "id": "n0005",
+        "role": "menu",
+        "name": "File",
+        "bounds": {
+          "x": 140,
+          "y": 90,
+          "w": 39,
+          "h": 25
+        },
+        "actions": [
+          "click"
+        ],
+        "editable": false,
+        "focused": false
+      },
+      "verification": {
+        "policy": {
+          "decision": "allow",
+          "reason": "pixel fallback inside visible non-sensitive hitbox",
+          "target_id": "n0005",
+          "target_role": "menu",
+          "target_name": "File",
+          "target_pid": 8538,
+          "target_app": "mousepad"
+        },
+        "snapshot_before": "snap-c195d75d7173",
+        "snapshot_after": "snap-7ea691105d73",
+        "node_count_before": 284,
+        "node_count_after": 284,
+        "focused_before": "n0281",
+        "focused_after": "n0005",
+        "warnings_after": [],
+        "target_present_after": true,
+        "value_before": null,
+        "value_after": null,
+        "states_before": [
+          "enabled",
+          "selectable",
+          "sensitive",
+          "showing",
+          "visible"
+        ],
+        "states_after": [
+          "enabled",
+          "focused",
+          "selectable",
+          "selected",
+          "sensitive",
+          "showing",
+          "visible"
+        ],
+        "name_before": "File",
+        "name_after": "File",
+        "changed_node_ids": [
+          "n0005",
+          "n0006",
+          "n0007",
+          "n0008",
+          "n0009",
+          "n0010",
+          "n0011",
+          "n0013",
+          "n0014",
+          "n0015",
+          "n0016",
+          "n0017",
+          "n0018",
+          "n0019",
+          "n0020",
+          "n0021",
+          "n0022",
+          "n0023",
+          "n0024",
+          "n0025",
+          "n0281"
+        ],
+        "changed_count": 21,
+        "observed_change": true
+      },
+      "changed": [
+        {
+          "id": "n0005",
+          "role": "menu",
+          "name": "File",
+          "bounds": {
+            "x": 140,
+            "y": 90,
+            "w": 39,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0006",
+          "role": "menu item",
+          "name": "New",
+          "bounds": {
+            "x": 140,
+            "y": 115,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0007",
+          "role": "menu item",
+          "name": "New Window",
+          "bounds": {
+            "x": 140,
+            "y": 140,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0008",
+          "role": "menu",
+          "name": "New From Template",
+          "bounds": {
+            "x": 140,
+            "y": 165,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0009",
+          "role": "separator",
+          "name": "",
+          "bounds": {
+            "x": 140,
+            "y": 190,
+            "w": 304,
+            "h": 1
+          }
+        },
+        {
+          "id": "n0010",
+          "role": "menu item",
+          "name": "Open...",
+          "bounds": {
+            "x": 140,
+            "y": 191,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0011",
+          "role": "menu",
+          "name": "Open Recent",
+          "bounds": {
+            "x": 140,
+            "y": 216,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0013",
+          "role": "separator",
+          "name": "",
+          "bounds": {
+            "x": 140,
+            "y": 241,
+            "w": 304,
+            "h": 1
+          }
+        },
+        {
+          "id": "n0014",
+          "role": "menu item",
+          "name": "Save",
+          "bounds": {
+            "x": 140,
+            "y": 242,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0015",
+          "role": "menu item",
+          "name": "Save As...",
+          "bounds": {
+            "x": 140,
+            "y": 267,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0016",
+          "role": "menu item",
+          "name": "Save All",
+          "bounds": {
+            "x": 140,
+            "y": 292,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0017",
+          "role": "menu item",
+          "name": "Revert",
+          "bounds": {
+            "x": 140,
+            "y": 317,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0018",
+          "role": "separator",
+          "name": "",
+          "bounds": {
+            "x": 140,
+            "y": 342,
+            "w": 304,
+            "h": 1
+          }
+        },
+        {
+          "id": "n0019",
+          "role": "menu item",
+          "name": "Print...",
+          "bounds": {
+            "x": 140,
+            "y": 343,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0020",
+          "role": "separator",
+          "name": "",
+          "bounds": {
+            "x": 140,
+            "y": 368,
+            "w": 304,
+            "h": 1
+          }
+        },
+        {
+          "id": "n0021",
+          "role": "menu item",
+          "name": "Detach Tab",
+          "bounds": {
+            "x": 140,
+            "y": 369,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0022",
+          "role": "separator",
+          "name": "",
+          "bounds": {
+            "x": 140,
+            "y": 394,
+            "w": 304,
+            "h": 1
+          }
+        },
+        {
+          "id": "n0023",
+          "role": "menu item",
+          "name": "Close Tab",
+          "bounds": {
+            "x": 140,
+            "y": 395,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0024",
+          "role": "menu item",
+          "name": "Close Window",
+          "bounds": {
+            "x": 140,
+            "y": 420,
+            "w": 304,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0025",
+          "role": "menu item",
+          "name": "Quit",
+          "bounds": {
+            "x": 140,
+            "y": 445,
+            "w": 304,
+            "h": 25
+          }
+        }
+      ],
+      "state_before": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 786,
+        "buffer_lines": 23,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "state_after": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 786,
+        "buffer_lines": 23,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "snapshot_before": "snap-c195d75d7173",
+      "snapshot_after": "snap-2fc0ba5f1a63",
+      "frame_before": {
+        "id": "screen-b60e1e5b6851",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231750-70780.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "b60e1e5b685105a51e80b301fa2294194866d5543cffa82491124c0cce6ad241",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/05-05-type-signature.png",
+        "filename": "05-05-type-signature.png"
+      },
+      "frame_after": {
+        "id": "screen-b60e1e5b6851",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231750-70780.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "b60e1e5b685105a51e80b301fa2294194866d5543cffa82491124c0cce6ad241",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/05-05-type-signature.png",
+        "filename": "05-05-type-signature.png"
+      }
+    },
+    {
+      "index": 7,
+      "label": "07-invoke-save",
+      "spec": {
+        "kind": "invoke",
+        "target_name": "Save",
+        "target_role": "menu item"
+      },
+      "action": {
+        "kind": "invoke",
+        "target_id": "n0014",
+        "button": "left",
+        "ms": 0
+      },
+      "surface": "AT-SPI semantic",
+      "ok": true,
+      "executed": true,
+      "message": "invoked AT-SPI action 'click' on n0014",
+      "duration_ms": 930.4,
+      "target": {
+        "id": "n0014",
+        "role": "menu item",
+        "name": "Save      ",
+        "bounds": {
+          "x": 140,
+          "y": 242,
+          "w": 304,
+          "h": 25
+        },
+        "actions": [
+          "click"
+        ],
+        "editable": false,
+        "focused": false
+      },
+      "verification": {
+        "policy": {
+          "decision": "allow",
+          "reason": "semantic action on current non-sensitive showing node",
+          "target_id": "n0014",
+          "target_role": "menu item",
+          "target_name": "Save      "
+        },
+        "native_return": true,
+        "snapshot_before": "snap-2fc0ba5f1a63",
+        "snapshot_after": "snap-193bc1ba0cac",
+        "node_count_before": 284,
+        "node_count_after": 284,
+        "focused_before": "n0005",
+        "focused_after": "n0281",
+        "warnings_after": [],
+        "target_present_after": true,
+        "value_before": null,
+        "value_after": null,
+        "states_before": [
+          "enabled",
+          "selectable",
+          "sensitive",
+          "showing",
+          "visible"
+        ],
+        "states_after": [
+          "selectable",
+          "visible"
+        ],
+        "name_before": "Save      ",
+        "name_after": "Save      ",
+        "changed_node_ids": [
+          "n0001",
+          "n0005",
+          "n0006",
+          "n0007",
+          "n0008",
+          "n0009",
+          "n0010",
+          "n0011",
+          "n0013",
+          "n0014",
+          "n0015",
+          "n0016",
+          "n0017",
+          "n0018",
+          "n0019",
+          "n0020",
+          "n0021",
+          "n0022",
+          "n0023",
+          "n0024",
+          "n0025",
+          "n0281"
+        ],
+        "changed_count": 22
+      },
+      "changed": [
+        {
+          "id": "n0001",
+          "role": "frame",
+          "name": "/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+          "bounds": {
+            "x": 140,
+            "y": 90,
+            "w": 900,
+            "h": 620
+          }
+        },
+        {
+          "id": "n0005",
+          "role": "menu",
+          "name": "File",
+          "bounds": {
+            "x": 140,
+            "y": 90,
+            "w": 39,
+            "h": 25
+          }
+        },
+        {
+          "id": "n0006",
+          "role": "menu item",
+          "name": "New",
+          "bounds": null
+        },
+        {
+          "id": "n0007",
+          "role": "menu item",
+          "name": "New Window",
+          "bounds": null
+        },
+        {
+          "id": "n0008",
+          "role": "menu",
+          "name": "New From Template",
+          "bounds": null
+        },
+        {
+          "id": "n0009",
+          "role": "separator",
+          "name": "",
+          "bounds": null
+        },
+        {
+          "id": "n0010",
+          "role": "menu item",
+          "name": "Open...",
+          "bounds": null
+        },
+        {
+          "id": "n0011",
+          "role": "menu",
+          "name": "Open Recent",
+          "bounds": null
+        },
+        {
+          "id": "n0013",
+          "role": "separator",
+          "name": "",
+          "bounds": null
+        },
+        {
+          "id": "n0014",
+          "role": "menu item",
+          "name": "Save",
+          "bounds": null
+        },
+        {
+          "id": "n0015",
+          "role": "menu item",
+          "name": "Save As...",
+          "bounds": null
+        },
+        {
+          "id": "n0016",
+          "role": "menu item",
+          "name": "Save All",
+          "bounds": null
+        },
+        {
+          "id": "n0017",
+          "role": "menu item",
+          "name": "Reload",
+          "bounds": null
+        },
+        {
+          "id": "n0018",
+          "role": "separator",
+          "name": "",
+          "bounds": null
+        },
+        {
+          "id": "n0019",
+          "role": "menu item",
+          "name": "Print...",
+          "bounds": null
+        },
+        {
+          "id": "n0020",
+          "role": "separator",
+          "name": "",
+          "bounds": null
+        },
+        {
+          "id": "n0021",
+          "role": "menu item",
+          "name": "Detach Tab",
+          "bounds": null
+        },
+        {
+          "id": "n0022",
+          "role": "separator",
+          "name": "",
+          "bounds": null
+        },
+        {
+          "id": "n0023",
+          "role": "menu item",
+          "name": "Close Tab",
+          "bounds": null
+        },
+        {
+          "id": "n0024",
+          "role": "menu item",
+          "name": "Close Window",
+          "bounds": null
+        }
+      ],
+      "state_before": {
+        "window_title": "*/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": true,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nA real Mousepad document is open on disk.\nThis draft is waiting for the agent.\n\nThe editor, its File menu, its text buffer and its save file\nare all real. No harness. No browser page. No mock UI.\n\nSTATUS: waiting for control...\n",
+        "buffer_matches_disk": false,
+        "buffer_chars": 786,
+        "buffer_lines": 23,
+        "disk_chars": 297,
+        "disk_bytes": 297
+      },
+      "state_after": {
+        "window_title": "/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad",
+        "title_modified": false,
+        "buffer_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+        "disk_text": "META RESEARCH  /  MISSION CONTROL\n=================================\n\nSTATUS: AGENT IN CONTROL  /  X11\n\nThis is a real Mousepad window, a real GTK text buffer\nand a real file on disk. No harness. No browser page.\n\nWHAT THE AGENT DID\n  [1] Focused the real text buffer through AT-SPI.\n  [2] Rewrote the draft with AT-SPI EditableText.\n  [3] Collapsed the selection with a real End key event.\n  [4] Appended the signed line with xdotool.\n  [5] Opened File with a real hitbox click, then invoked Save.\n\nWHAT THE APP RECEIVED\n  * GTK text buffer changed; the title gained an asterisk.\n  * File > Save wrote MISSION_CONTROL.md to disk.\n  * The disk copy now matches the buffer on screen.\n\nReview path: Undo is still available in the Edit menu.\n\nSigned: hybrid-ui-agent — X11 keyboard fallback",
+        "buffer_matches_disk": true,
+        "buffer_chars": 786,
+        "buffer_lines": 23,
+        "disk_chars": 786,
+        "disk_bytes": 788
+      },
+      "snapshot_before": "snap-2fc0ba5f1a63",
+      "snapshot_after": "snap-9381213a0de4",
+      "frame_before": {
+        "id": "screen-b60e1e5b6851",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231750-70780.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "b60e1e5b685105a51e80b301fa2294194866d5543cffa82491124c0cce6ad241",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/05-05-type-signature.png",
+        "filename": "05-05-type-signature.png"
+      },
+      "frame_after": {
+        "id": "screen-869fbf678be6",
+        "path": "<repo>/docs/showcase/real/raw/mousepad-x11/_captures/screen-20261223-231753-73766.png",
+        "width": 900,
+        "height": 620,
+        "sha256": "869fbf678be629eb0494d50a22c24ae9b8e38675eadb608ded77046410229687",
+        "format": "png",
+        "source": "xwd -id 2097155 (X11 per-window; WSLg-compatible)",
+        "is_primary": false,
+        "origin_x": 140,
+        "origin_y": 90,
+        "frame": "docs/showcase/real/raw/mousepad-x11/frames/07-07-invoke-save.png",
+        "filename": "07-07-invoke-save.png"
+      }
+    }
+  ],
+  "warnings": []
+}

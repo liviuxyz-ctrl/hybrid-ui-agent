@@ -1,0 +1,65 @@
+{
+ "backend": "wayland",
+ "title": "Hybrid Probe WAYLAND",
+ "methods": {
+  "A_pillow_imagegrab": {
+   "ok": false,
+   "error": "OSError('X get_image failed: error 8 (73, 0, 1080)')"
+  },
+  "B_xwd_root": {
+   "xwd": {
+    "first": {
+     "cmd": [
+      "xwd",
+      "-root",
+      "-silent",
+      "-out",
+      "/tmp/hybrid-probe/root-wayland.xwd"
+     ],
+     "returncode": 1,
+     "stdout": "",
+     "stderr": "X Error of failed request:  BadMatch (invalid parameter attributes)\n  Major opcode of failed request:  73 (X_GetImage)\n  Serial number of failed request:  35\n  Current serial number in output stream:  35\n",
+     "seconds": 0.01
+    },
+    "retry_no_silent": {
+     "cmd": [
+      "xwd",
+      "-root",
+      "-out",
+      "/tmp/hybrid-probe/root-wayland.xwd"
+     ],
+     "returncode": 1,
+     "stdout": "",
+     "stderr": "X Error of failed request:  BadMatch (invalid parameter attributes)\n  Major opcode of failed request:  73 (X_GetImage)\n  Serial number of failed request:  37\n  Current serial number in output stream:  37\n",
+     "seconds": 0.02
+    }
+   },
+   "xwd_file": null,
+   "xwd_bytes": 0,
+   "ok": false
+  },
+  "D_grim": {
+   "cmd": [
+    "grim",
+    "<repo>/research/evidence/shot-wayland-grim.png"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr": "compositor doesn't support wlr-screencopy-unstable-v1\n",
+   "seconds": 0.0,
+   "ok": false
+  },
+  "E_weston_screenshooter": {
+   "cmd": [
+    "weston-screenshooter"
+   ],
+   "returncode": -11,
+   "stdout": "",
+   "stderr": "",
+   "seconds": 0.01,
+   "ok": false,
+   "produced": []
+  }
+ },
+ "ok_methods": []
+}

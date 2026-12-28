@@ -1,0 +1,18 @@
+- insert:
+    - id: hybrid-ui-agent-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: hybrid_ui
+        transport: stdio
+        command: 'C:\Windows\System32\wsl.exe'
+        args:
+          - -d
+          - Ubuntu-24.04
+          - --
+          - bash
+          - -lc
+          - "cd '/path/to/hybrid-ui-agent' && export HYBRID_MCP_ALLOWED_APPS=mousepad,gimp HYBRID_MCP_ALLOW_PIXEL=0 HYBRID_MCP_DISPLAY_BACKEND=auto PYTHONPATH=src && exec python3 -m hybrid_ui_agent.mcp_server"
+        cwd: 'C:\path\to\hybrid-ui-agent'
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false

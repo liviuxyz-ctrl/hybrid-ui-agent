@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 292" width="1000" height="292" role="img" aria-labelledby="loopTitle loopDesc" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <title id="loopTitle">The agent loop in one view</title>
+  <desc id="loopDesc">Five cards in a row: Plan, Observe, Gate, Act, Verify. A scripted plan or local model proposes an action; a fresh AT-SPI2 snapshot supplies roles, names, values, states, actions and hitboxes; a default-deny policy checks app scope, trusted hitbox and sensitive data; semantic invoke, set_text or focus runs, or an explicitly opted-in X11 or Wayland fallback; then the agent settles, re-reads, diffs and writes the trace. A note says pixel and keyboard fallback require --allow-pixel-input and a scoped --allowed-app.</desc>
+  <defs>
+    <style>
+      .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a2c"/>
+      <stop offset="0.6" stop-color="#0c1e32"/>
+      <stop offset="1" stop-color="#0a222c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#64e3bb" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#64e3bb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#a9cfe0" opacity="0.13"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect width="1000" height="292" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="292" rx="22" fill="url(#bg)"/>
+    <rect width="1000" height="292" rx="22" fill="url(#dots)"/>
+    <circle cx="900" cy="0" r="300" fill="url(#glow)"/>
+
+    <text x="36" y="38" font-size="10.6" font-weight="700" letter-spacing="2" fill="#8fa8bd">THE LOOP, IN ONE VIEW</text>
+    <text x="964" y="38" font-size="11.4" font-weight="600" fill="#64e3bb" text-anchor="end">read → act → read again</text>
+
+    <!-- 01 Plan -->
+    <rect x="36" y="56" width="174" height="172" rx="14" fill="#10263d" stroke="#284762"/>
+    <rect x="52" y="70" width="26" height="3" rx="1.5" fill="#b7a5ff"/>
+    <text x="194" y="76" class="mono" font-size="10" fill="#6f8ba4" text-anchor="end">01</text>
+    <text x="52" y="104" font-size="18.5" font-weight="700" fill="#f1f9fd">Plan</text>
+    <text x="52" y="132" font-size="12.2" fill="#a7bccd">A scripted JSON plan,</text>
+    <text x="52" y="150" font-size="12.2" fill="#a7bccd">or a local model adapter</text>
+    <text x="52" y="168" font-size="12.2" fill="#a7bccd">proposes one action.</text>
+    <text x="52" y="186" font-size="12.2" fill="#a7bccd">The same gate checks it.</text>
+
+    <!-- 02 Observe -->
+    <rect x="224" y="56" width="174" height="172" rx="14" fill="#10263d" stroke="#284762"/>
+    <rect x="240" y="70" width="26" height="3" rx="1.5" fill="#79cbf4"/>
+    <text x="382" y="76" class="mono" font-size="10" fill="#6f8ba4" text-anchor="end">02</text>
+    <text x="240" y="104" font-size="18.5" font-weight="700" fill="#f1f9fd">Observe</text>
+    <text x="240" y="132" font-size="12.2" fill="#a7bccd">Fresh AT-SPI2 snapshot:</text>
+    <text x="240" y="150" font-size="12.2" fill="#a7bccd">roles, names, values,</text>
+    <text x="240" y="168" font-size="12.2" fill="#a7bccd">states, actions and</text>
+    <text x="240" y="186" font-size="12.2" fill="#a7bccd">hitboxes.</text>
+
+    <!-- 03 Gate -->
+    <rect x="412" y="56" width="174" height="172" rx="14" fill="#10263d" stroke="#284762"/>
+    <rect x="428" y="70" width="26" height="3" rx="1.5" fill="#ffbc74"/>
+    <text x="570" y="76" class="mono" font-size="10" fill="#6f8ba4" text-anchor="end">03</text>
+    <text x="428" y="104" font-size="18.5" font-weight="700" fill="#f1f9fd">Gate</text>
+    <text x="428" y="132" font-size="12.2" fill="#a7bccd">Default deny. App scope,</text>
+    <text x="428" y="150" font-size="12.2" fill="#a7bccd">trusted hitbox and</text>
+    <text x="428" y="168" font-size="12.2" fill="#a7bccd">sensitive checks run</text>
+    <text x="428" y="186" font-size="12.2" fill="#a7bccd">before every action.</text>
+
+    <!-- 04 Act -->
+    <rect x="600" y="56" width="174" height="172" rx="14" fill="#10263d" stroke="#284762"/>
+    <rect x="616" y="70" width="26" height="3" rx="1.5" fill="#64e3bb"/>
+    <text x="758" y="76" class="mono" font-size="10" fill="#6f8ba4" text-anchor="end">04</text>
+    <text x="616" y="104" font-size="18.5" font-weight="700" fill="#f1f9fd">Act</text>
+    <text x="616" y="132" font-size="12.2" fill="#a7bccd">Semantic invoke, set_text</text>
+    <text x="616" y="150" font-size="12.2" fill="#a7bccd">or focus. X11/Wayland</text>
+    <text x="616" y="168" font-size="12.2" fill="#a7bccd">fallback only when you</text>
+    <text x="616" y="186" font-size="12.2" fill="#a7bccd">explicitly opt in.</text>
+
+    <!-- 05 Verify -->
+    <rect x="788" y="56" width="174" height="172" rx="14" fill="#10263d" stroke="#284762"/>
+    <rect x="804" y="70" width="26" height="3" rx="1.5" fill="#b7a5ff"/>
+    <text x="946" y="76" class="mono" font-size="10" fill="#6f8ba4" text-anchor="end">05</text>
+    <text x="804" y="104" font-size="18.5" font-weight="700" fill="#f1f9fd">Verify</text>
+    <text x="804" y="132" font-size="12.2" fill="#a7bccd">Settle, re-read, diff</text>
+    <text x="804" y="150" font-size="12.2" fill="#a7bccd">states and values, then</text>
+    <text x="804" y="168" font-size="12.2" fill="#a7bccd">write the trace. A True</text>
+    <text x="804" y="186" font-size="12.2" fill="#a7bccd">return is not proof.</text>
+
+    <!-- gaps -->
+    <path d="M214 140 l4 6 l-4 6 M210 140 l4 6 l-4 6" fill="none" stroke="#4f708d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <path d="M402 140 l4 6 l-4 6 M398 140 l4 6 l-4 6" fill="none" stroke="#4f708d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <path d="M590 140 l4 6 l-4 6 M586 140 l4 6 l-4 6" fill="none" stroke="#4f708d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <path d="M778 140 l4 6 l-4 6 M774 140 l4 6 l-4 6" fill="none" stroke="#4f708d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+
+    <line x1="36" y1="242" x2="964" y2="242" stroke="#1f3a52" stroke-width="1.2"/>
+    <text x="500" y="266" font-size="11.2" fill="#8fa8bd" text-anchor="middle">Semantic actions only by default · pixel and keyboard fallback need <tspan class="mono" font-size="10.8" fill="#c9dce9">--allow-pixel-input</tspan> plus a scoped <tspan class="mono" font-size="10.8" fill="#c9dce9">--allowed-app</tspan></text>
+
+    <rect x="0.75" y="0.75" width="998.5" height="290.5" rx="21.5" fill="none" stroke="#2a4760" stroke-width="1.5" opacity="0.9"/>
+  </g>
+</svg>

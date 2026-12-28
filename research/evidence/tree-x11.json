@@ -1,0 +1,565 @@
+{
+ "queried_at": 1798058106.1240253,
+ "desktop_apps": [
+  {
+   "name": "hybrid-probe-x11",
+   "pid": 2445
+  }
+ ],
+ "apps": [
+  {
+   "role": "application",
+   "name": "hybrid-probe-x11",
+   "description": "",
+   "states": [],
+   "extents": {
+    "x": -1,
+    "y": -1,
+    "w": -1,
+    "h": -1
+   },
+   "interfaces": [
+    "Accessible",
+    "Collection"
+   ],
+   "children": [
+    {
+     "role": "frame",
+     "name": "Hybrid Probe X11",
+     "description": "",
+     "states": [
+      "active",
+      "enabled",
+      "resizable",
+      "sensitive",
+      "showing",
+      "visible"
+     ],
+     "extents": {
+      "x": 648,
+      "y": 298,
+      "w": 636,
+      "h": 517
+     },
+     "interfaces": [
+      "Accessible",
+      "Collection",
+      "Component"
+     ],
+     "children": [
+      {
+       "role": "filler",
+       "name": "",
+       "description": "",
+       "states": [
+        "enabled",
+        "sensitive",
+        "showing",
+        "vertical",
+        "visible"
+       ],
+       "extents": {
+        "x": 700,
+        "y": 371,
+        "w": 532,
+        "h": 392
+       },
+       "interfaces": [
+        "Accessible",
+        "Collection",
+        "Component"
+       ],
+       "children": [
+        {
+         "role": "label",
+         "name": "Hybrid UI Probe — x11",
+         "description": "",
+         "states": [
+          "enabled",
+          "multi-line",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 700,
+          "y": 371,
+          "w": 532,
+          "h": 17
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component",
+          "Hypertext",
+          "Text"
+         ],
+         "text": "Hybrid UI Probe — x11",
+         "text_length": 21
+        },
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "horizontal",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 700,
+          "y": 398,
+          "w": 532,
+          "h": 34
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "label",
+           "name": "Probe _entry:",
+           "description": "",
+           "states": [
+            "enabled",
+            "multi-line",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 700,
+            "y": 398,
+            "w": 85,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Hypertext",
+            "Text"
+           ],
+           "text": "Probe _entry:",
+           "text_length": 13
+          },
+          {
+           "role": "text",
+           "name": "",
+           "description": "",
+           "states": [
+            "editable",
+            "enabled",
+            "focusable",
+            "focused",
+            "sensitive",
+            "showing",
+            "single-line",
+            "visible"
+           ],
+           "extents": {
+            "x": 793,
+            "y": 398,
+            "w": 439,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "EditableText",
+            "Text"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "activate",
+             "description": "Activates the entry"
+            }
+           ],
+           "text": "set-by-atspi +insert",
+           "text_length": 20
+          }
+         ]
+        },
+        {
+         "role": "scroll pane",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "focusable",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 700,
+          "y": 442,
+          "w": 532,
+          "h": 48
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "text",
+           "name": "",
+           "description": "",
+           "states": [
+            "editable",
+            "enabled",
+            "focusable",
+            "multi-line",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 701,
+            "y": 443,
+            "w": 530,
+            "h": 46
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "EditableText",
+            "Text"
+           ],
+           "text": "replaced via AT-SPI",
+           "text_length": 19
+          },
+          {
+           "role": "scroll bar",
+           "name": "",
+           "description": "",
+           "states": [
+            "enabled",
+            "horizontal",
+            "sensitive",
+            "visible"
+           ],
+           "extents": {
+            "x": -2147483648,
+            "y": -2147483648,
+            "w": 1,
+            "h": 1
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Value"
+           ],
+           "value": 0.0
+          },
+          {
+           "role": "scroll bar",
+           "name": "",
+           "description": "",
+           "states": [
+            "enabled",
+            "sensitive",
+            "vertical",
+            "visible"
+           ],
+           "extents": {
+            "x": -2147483648,
+            "y": -2147483648,
+            "w": 1,
+            "h": 1
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Value"
+           ],
+           "value": 0.0
+          }
+         ]
+        },
+        {
+         "role": "check box",
+         "name": "Enable feature",
+         "description": "",
+         "states": [
+          "checked",
+          "enabled",
+          "focusable",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 700,
+          "y": 500,
+          "w": 532,
+          "h": 21
+         },
+         "interfaces": [
+          "Accessible",
+          "Action",
+          "Collection",
+          "Component",
+          "Image"
+         ],
+         "actions": [
+          {
+           "index": 0,
+           "name": "click",
+           "description": "Clicks the button"
+          }
+         ]
+        },
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "horizontal",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 700,
+          "y": 531,
+          "w": 532,
+          "h": 26
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "label",
+           "name": "Dark mode",
+           "description": "",
+           "states": [
+            "enabled",
+            "multi-line",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 700,
+            "y": 531,
+            "w": 72,
+            "h": 26
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Hypertext",
+            "Text"
+           ],
+           "text": "Dark mode",
+           "text_length": 9
+          },
+          {
+           "role": "toggle button",
+           "name": "",
+           "description": "",
+           "states": [
+            "checked",
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 780,
+            "y": 531,
+            "w": 50,
+            "h": 26
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "toggle",
+             "description": "Toggles the switch"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "horizontal",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 700,
+          "y": 567,
+          "w": 532,
+          "h": 34
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "push button",
+           "name": "Run Action",
+           "description": "",
+           "states": [
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 700,
+            "y": 567,
+            "w": 104,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "Image"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "click",
+             "description": "Clicks the button"
+            }
+           ]
+          },
+          {
+           "role": "push button",
+           "name": "Secondary Action",
+           "description": "",
+           "states": [
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 812,
+            "y": 567,
+            "w": 147,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "Image"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "click",
+             "description": "Clicks the button"
+            }
+           ]
+          },
+          {
+           "role": "push button",
+           "name": "Quit",
+           "description": "",
+           "states": [
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 1171,
+            "y": 567,
+            "w": 61,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "Image"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "click",
+             "description": "Clicks the button"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "role": "label",
+         "name": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+         "description": "",
+         "states": [
+          "enabled",
+          "multi-line",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 700,
+          "y": 611,
+          "w": 532,
+          "h": 17
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component",
+          "Hypertext",
+          "Text"
+         ],
+         "text": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+         "text_length": 75
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "node_count": 20
+}

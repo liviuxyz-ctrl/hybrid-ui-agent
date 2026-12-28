@@ -1,0 +1,292 @@
+{
+ "backend": "wayland",
+ "title": "Hybrid Probe WAYLAND",
+ "state_path": "/tmp/hybrid-probe/state-wayland.json",
+ "steps": [
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "search",
+     "--name",
+     "^Hybrid Probe WAYLAND$"
+    ],
+    "rc": 1,
+    "out": "",
+    "err": "",
+    "sec": 0.01
+   },
+   "step": "xdotool.search (expect none: native Wayland window is not an X window)"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "search",
+     "--name",
+     "Hybrid Probe"
+    ],
+    "rc": 0,
+    "out": "6291457\n6291471\n6291463",
+    "err": "",
+    "sec": 0.01
+   },
+   "step": "xdotool.search broad"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "getactivewindow",
+     "getwindowname"
+    ],
+    "rc": 1,
+    "out": "",
+    "err": "XGetWindowProperty[_NET_ACTIVE_WINDOW] failed (code=1)\nxdo_get_active_window reported an error",
+    "sec": 0.01
+   },
+   "step": "getactivewindow"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "getwindowfocus",
+     "getwindowname"
+    ],
+    "rc": 1,
+    "out": "",
+    "err": "xdo_get_focused_window_sane failed (code=1)\nxdo_focus_window reported an error",
+    "sec": 0.0
+   },
+   "step": "getwindowfocus"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "type",
+     "--delay",
+     "25",
+     "xdo-wayland"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.16
+   },
+   "step": "xdotool type (expect no effect on Wayland surface)"
+  },
+  {
+   "state": {
+    "event": "mapped-first",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": true,
+    "entry_text": "set-by-atspi +insert",
+    "entry_get_text": "set-by-atspi +insert",
+    "textview_text": "replaced via AT-SPI",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+    "ts": 1798057864.8232667
+   },
+   "atspi_status": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+   "atspi_entry_text": "set-by-atspi +insert",
+   "atspi_focused": [
+    [
+     "text",
+     ""
+    ]
+   ],
+   "step": "after xdotool type"
+  },
+  {
+   "result": {
+    "cmd": [
+     "wtype",
+     "wtype-wayland"
+    ],
+    "rc": 1,
+    "out": "",
+    "err": "Compositor does not support the virtual keyboard protocol",
+    "sec": 0.0
+   },
+   "step": "wtype"
+  },
+  {
+   "state": {
+    "event": "mapped-first",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": true,
+    "entry_text": "set-by-atspi +insert",
+    "entry_get_text": "set-by-atspi +insert",
+    "textview_text": "replaced via AT-SPI",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+    "ts": 1798057864.8232667
+   },
+   "atspi_status": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+   "atspi_entry_text": "set-by-atspi +insert",
+   "atspi_focused": [
+    [
+     "text",
+     ""
+    ]
+   ],
+   "step": "after wtype"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "mousemove",
+     "--sync",
+     "507",
+     "607",
+     "click",
+     "1"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.11
+   },
+   "step": "xdotool click at Wayland window desktop coords"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "type",
+     "--delay",
+     "25",
+     "xdo-wayland-2"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.19
+   },
+   "step": "xdotool type after click"
+  },
+  {
+   "state": {
+    "event": "mapped-first",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": true,
+    "entry_text": "set-by-atspi +insert",
+    "entry_get_text": "set-by-atspi +insert",
+    "textview_text": "replaced via AT-SPI",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+    "ts": 1798057864.8232667
+   },
+   "atspi_status": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+   "atspi_entry_text": "set-by-atspi +insert",
+   "atspi_focused": [
+    [
+     "text",
+     ""
+    ]
+   ],
+   "step": "after xdotool click+type"
+  },
+  {
+   "result": {
+    "cmd": [
+     "wtype",
+     "-k",
+     "End"
+    ],
+    "rc": 1,
+    "out": "",
+    "err": "Compositor does not support the virtual keyboard protocol",
+    "sec": 0.0
+   },
+   "step": "wtype again"
+  },
+  {
+   "result": {
+    "cmd": [
+     "wtype",
+     "wtype2"
+    ],
+    "rc": 1,
+    "out": "",
+    "err": "Compositor does not support the virtual keyboard protocol",
+    "sec": 0.0
+   },
+   "step": "wtype text after click"
+  },
+  {
+   "state": {
+    "event": "mapped-first",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": true,
+    "entry_text": "set-by-atspi +insert",
+    "entry_get_text": "set-by-atspi +insert",
+    "textview_text": "replaced via AT-SPI",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+    "ts": 1798057864.8232667
+   },
+   "atspi_status": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+   "atspi_entry_text": "set-by-atspi +insert",
+   "atspi_focused": [
+    [
+     "text",
+     ""
+    ]
+   ],
+   "step": "after wtype again"
+  }
+ ],
+ "pid": 860,
+ "before": {
+  "state": {
+   "event": "mapped-first",
+   "clicks": 1,
+   "secondary_clicks": 0,
+   "checkbox": true,
+   "switch_on": true,
+   "entry_text": "set-by-atspi +insert",
+   "entry_get_text": "set-by-atspi +insert",
+   "textview_text": "replaced via AT-SPI",
+   "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+   "ts": 1798057864.8232667
+  },
+  "atspi_status": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+  "atspi_entry_text": "set-by-atspi +insert",
+  "atspi_focused": [
+   [
+    "text",
+    ""
+   ]
+  ]
+ },
+ "after": {
+  "state": {
+   "event": "mapped-first",
+   "clicks": 1,
+   "secondary_clicks": 0,
+   "checkbox": true,
+   "switch_on": true,
+   "entry_text": "set-by-atspi +insert",
+   "entry_get_text": "set-by-atspi +insert",
+   "textview_text": "replaced via AT-SPI",
+   "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+   "ts": 1798057864.8232667
+  },
+  "atspi_status": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+  "atspi_entry_text": "set-by-atspi +insert",
+  "atspi_focused": [
+   [
+    "text",
+    ""
+   ]
+  ]
+ }
+}

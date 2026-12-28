@@ -1,0 +1,5 @@
+{
+  "steps": [
+    {"kind": "click", "target_name": "Press me", "target_role": "push button"}
+  ]
+}

@@ -1,0 +1,374 @@
+{
+ "backend": "x11",
+ "title": "Hybrid Probe X11",
+ "state_path": "/tmp/hybrid-probe/state-x11.json",
+ "steps": [
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "search",
+     "--name",
+     "^Hybrid Probe X11$"
+    ],
+    "rc": 0,
+    "out": "6291463",
+    "err": "",
+    "sec": 0.01
+   },
+   "step": "xdotool.search"
+  },
+  {
+   "id": "6291463",
+   "geometry": {
+    "WINDOW": "6291463",
+    "X": "64",
+    "Y": "106",
+    "WIDTH": "560",
+    "HEIGHT": "420",
+    "SCREEN": "0"
+   },
+   "step": "chosen window"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "windowactivate",
+     "--sync",
+     "6291463"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.04
+   },
+   "step": "windowactivate"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "windowfocus",
+     "6291463"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.01
+   },
+   "step": "windowfocus"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "windowraise",
+     "6291463"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.01
+   },
+   "step": "windowraise"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "getactivewindow",
+     "getwindowname"
+    ],
+    "rc": 0,
+    "out": "Hybrid Probe X11",
+    "err": "",
+    "sec": 0.01
+   },
+   "step": "getactivewindow"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "getwindowfocus",
+     "getwindowname"
+    ],
+    "rc": 0,
+    "out": "Hybrid Probe X11",
+    "err": "",
+    "sec": 0.01
+   },
+   "step": "getwindowfocus"
+  },
+  {
+   "coords": [
+    92,
+    274
+   ],
+   "extents": [
+    40,
+    257,
+    104,
+    34
+   ],
+   "result": {
+    "cmd": [
+     "xdotool",
+     "mousemove",
+     "--sync",
+     "92",
+     "274",
+     "click",
+     "1"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.11
+   },
+   "step": "click Run Action"
+  },
+  {
+   "state": {
+    "event": "button-clicked",
+    "clicks": 3,
+    "secondary_clicks": 0,
+    "checkbox": false,
+    "switch_on": false,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=3 secondary=0 checkbox=False switch=False entry='initial'",
+    "ts": 1798058058.7681558
+   },
+   "atspi_status": "clicks=3 secondary=0 checkbox=False switch=False entry='initial'",
+   "atspi_entry_text": "initial",
+   "atspi_focused": [
+    [
+     "push button",
+     "Run Action"
+    ]
+   ],
+   "step": "after click Run Action"
+  },
+  {
+   "coords": [
+    352,
+    105
+   ],
+   "extents": [
+    133,
+    88,
+    439,
+    34
+   ],
+   "result": {
+    "cmd": [
+     "xdotool",
+     "mousemove",
+     "--sync",
+     "352",
+     "105",
+     "click",
+     "1"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.11
+   },
+   "step": "click entry"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "type",
+     "--delay",
+     "25",
+     "typed via xdotool"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.24
+   },
+   "step": "type into entry"
+  },
+  {
+   "state": {
+    "event": "entry-changed",
+    "clicks": 3,
+    "secondary_clicks": 0,
+    "checkbox": false,
+    "switch_on": false,
+    "entry_text": "initialtyped via xdotool",
+    "entry_get_text": "initialtyped via xdotool",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=3 secondary=0 checkbox=False switch=False entry='initialtyped via xdotool'",
+    "ts": 1798058060.2359686
+   },
+   "atspi_status": "clicks=3 secondary=0 checkbox=False switch=False entry='initialtyped via xdotool'",
+   "atspi_entry_text": "initialtyped via xdotool",
+   "atspi_focused": [
+    [
+     "text",
+     ""
+    ]
+   ],
+   "step": "after type"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "key",
+     "--clearmodifiers",
+     "ctrl+a"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.03
+   },
+   "step": "key ctrl+a"
+  },
+  {
+   "result": {
+    "cmd": [
+     "xdotool",
+     "type",
+     "--delay",
+     "25",
+     "replaced via xdotool"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.29
+   },
+   "step": "type replacement"
+  },
+  {
+   "state": {
+    "event": "entry-changed",
+    "clicks": 3,
+    "secondary_clicks": 0,
+    "checkbox": false,
+    "switch_on": false,
+    "entry_text": "replaced via xdotool",
+    "entry_get_text": "replaced via xdotool",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=3 secondary=0 checkbox=False switch=False entry='replaced via xdotool'",
+    "ts": 1798058061.381849
+   },
+   "atspi_status": "clicks=3 secondary=0 checkbox=False switch=False entry='replaced via xdotool'",
+   "atspi_entry_text": "replaced via xdotool",
+   "atspi_focused": [
+    [
+     "text",
+     ""
+    ]
+   ],
+   "step": "after ctrl+a type"
+  },
+  {
+   "coords": [
+    317,
+    200
+   ],
+   "extents": [
+    40,
+    190,
+    554,
+    21
+   ],
+   "result": {
+    "cmd": [
+     "xdotool",
+     "mousemove",
+     "--sync",
+     "317",
+     "200",
+     "click",
+     "1"
+    ],
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "sec": 0.11
+   },
+   "step": "click checkbox"
+  },
+  {
+   "state": {
+    "event": "checkbox-toggled",
+    "clicks": 3,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": false,
+    "entry_text": "replaced via xdotool",
+    "entry_get_text": "replaced via xdotool",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=3 secondary=0 checkbox=True switch=False entry='replaced via xdotool'",
+    "ts": 1798058062.0354164
+   },
+   "atspi_status": "clicks=3 secondary=0 checkbox=True switch=False entry='replaced via xdotool'",
+   "atspi_entry_text": "replaced via xdotool",
+   "atspi_focused": [
+    [
+     "check box",
+     "Enable feature"
+    ]
+   ],
+   "step": "after click checkbox"
+  }
+ ],
+ "pid": 1429,
+ "window_id": "6291463",
+ "before": {
+  "state": {
+   "event": "checkbox-toggled",
+   "clicks": 2,
+   "secondary_clicks": 0,
+   "checkbox": false,
+   "switch_on": false,
+   "entry_text": "initial",
+   "entry_get_text": "initial",
+   "textview_text": "line one\nline two",
+   "status_label": "clicks=2 secondary=0 checkbox=False switch=False entry='initial'",
+   "ts": 1798058034.3202252
+  },
+  "atspi_status": "clicks=2 secondary=0 checkbox=False switch=False entry='initial'",
+  "atspi_entry_text": "initial",
+  "atspi_focused": [
+   [
+    "check box",
+    "Enable feature"
+   ]
+  ]
+ },
+ "after": {
+  "state": {
+   "event": "checkbox-toggled",
+   "clicks": 3,
+   "secondary_clicks": 0,
+   "checkbox": true,
+   "switch_on": false,
+   "entry_text": "replaced via xdotool",
+   "entry_get_text": "replaced via xdotool",
+   "textview_text": "line one\nline two",
+   "status_label": "clicks=3 secondary=0 checkbox=True switch=False entry='replaced via xdotool'",
+   "ts": 1798058062.0354164
+  },
+  "atspi_status": "clicks=3 secondary=0 checkbox=True switch=False entry='replaced via xdotool'",
+  "atspi_entry_text": "replaced via xdotool",
+  "atspi_focused": [
+   [
+    "check box",
+    "Enable feature"
+   ]
+  ]
+ }
+}

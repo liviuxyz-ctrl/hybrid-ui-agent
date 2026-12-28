@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent UI hibrid (Linux)",
+    "description": "Controlul aplicațiilor desktop Linux reale pe X11 și Wayland prin MCP: instantanee cu hitbox-uri, acțiuni semantice sigure și demo-uri izolate cu Mousepad și GIMP.",
+    "detail": "docs/DETAIL.md"
+  }
+}

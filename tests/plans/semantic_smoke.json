@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"kind": "invoke", "target_name": "Press me", "target_role": "push button"},
+    {"kind": "set_text", "target_name": "Your name", "target_role": "text", "text": "Grace Hopper"},
+    {"kind": "invoke", "target_name": "Enable feature", "target_role": "check box"},
+    {"kind": "focus", "target_name": "Your name", "target_role": "text"}
+  ]
+}

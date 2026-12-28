@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>CONTROL TRACE — Mousepad 0.6.1 driven on private X11 and Wayland</title>
+<style>
+/* ============================================================
+   CONTROL TRACE · real-app evidence poster
+   Real screenshots from docs/showcase/real/raw; vector overlays
+   computed from trace.json + snapshots.json. Decorative grid,
+   glows and radar contain no app pixels.
+   ============================================================ */
+:root{
+  --bg:#050f1b; --panel:#0a1c2e; --panel2:#0e2438;
+  --line:#1c3b54; --line2:#2a4e69;
+  --ink:#eef6fb; --text:#c5d8e6; --muted:#8fa8bd; --dim:#617e96;
+  --mint:#64e3bb; --mint2:#b9f4e4; --sky:#79cbf4; --amber:#ffbc74; --violet:#b7a5ff;
+  --mono:'Consolas','Cascadia Mono','SFMono-Regular',ui-monospace,monospace;
+  --disp:'Bahnschrift','DIN Alternate','Segoe UI',sans-serif;
+  --body:'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0; padding:0; background:#030a12;}
+body{color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+img{max-width:100%;}
+.poster{
+  width:1600px; margin:0 auto; position:relative; overflow:hidden;
+  background:
+    radial-gradient(950px 480px at 7% -3%, rgba(100,227,187,.14), transparent 62%),
+    radial-gradient(860px 480px at 97% 2%, rgba(121,203,244,.13), transparent 62%),
+    radial-gradient(760px 520px at 74% 52%, rgba(183,165,255,.055), transparent 66%),
+    linear-gradient(180deg,#061321 0%,#071827 34%,#061522 68%,#050f1b 100%);
+}
+.poster::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(169,207,224,.11) 1px, transparent 1.4px);
+  background-size:28px 28px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.28) 48%, rgba(0,0,0,.70));
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.28) 48%, rgba(0,0,0,.70));
+}
+.poster > *{position:relative; z-index:1;}
+
+/* ---------- masthead ---------- */
+.masthead{padding:28px 56px 0;}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:20px; padding-bottom:13px; border-bottom:1px solid rgba(42,78,105,.6); font:600 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:#9db7ca;}
+.tb-l,.tb-r{display:flex; align-items:center; gap:11px; white-space:nowrap;}
+.tb-l b{color:var(--mint); font-weight:700; letter-spacing:.2em;}
+.tb-l .dim{color:#6f8ba4;}
+.slash{color:#3e607c; font-weight:400;}
+.tb-r .pill{color:#061a17; background:linear-gradient(90deg,#64e3bb,#a5f3d9); padding:4px 9px 3px; border-radius:3px; font-weight:700; letter-spacing:.12em;}
+.tb-r .dt{color:#b9cfe0;}
+
+.hero{display:grid; grid-template-columns:1fr 340px; gap:40px; align-items:center; margin-top:22px;}
+.eyebrow{display:flex; align-items:center; gap:10px; font:700 10.5px var(--mono); letter-spacing:.19em; text-transform:uppercase; color:var(--mint); white-space:nowrap;}
+.eyebrow::before{content:""; width:32px; height:1px; background:linear-gradient(90deg,var(--mint),transparent); flex:none;}
+.eyebrow .sep{color:#3f617b;}
+.eyebrow .dim{color:#7f9ab3;}
+h1{font-family:var(--disp); font-weight:700; font-size:134px; line-height:.84; letter-spacing:-.022em; margin:15px 0 0 -5px; white-space:nowrap; color:#f4fafd;}
+h1 .g{background:linear-gradient(100deg,#c8f9e9 0%,#64e3bb 40%,#79cbf4 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 30px rgba(100,227,187,.22));}
+.deck{font:500 23px/1.4 var(--body); color:#dceaf4; margin:22px 0 0; max-width:900px; letter-spacing:-.005em;}
+.deck b{color:var(--mint2); font-weight:600;}
+.subdeck{font:400 13.5px/1.62 var(--body); color:#9cb6c9; margin:11px 0 0; max-width:900px;}
+.subdeck b{color:#e4f0f8; font-weight:600;}
+.htags{display:flex; flex-wrap:wrap; gap:7px; margin-top:17px;}
+.htag{font:600 9px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#a9c8db; border:1px solid #26485f; background:rgba(8,24,40,.62); padding:5px 8px 4px; border-radius:4px; white-space:nowrap;}
+.htag.real{color:#061a17; background:linear-gradient(90deg,#64e3bb,#a5f3d9); border-color:transparent; font-weight:700; display:inline-flex; align-items:center; gap:6px;}
+.htag.real i{width:5px; height:5px; border-radius:50%; background:#06332b; display:inline-block;}
+
+.console{position:relative; border:1px solid #22455f; border-radius:16px; padding:13px 15px 12px; background:linear-gradient(180deg, rgba(11,29,48,.94), rgba(5,17,29,.96)); box-shadow:inset 0 0 60px rgba(100,227,187,.045), 0 24px 50px rgba(0,0,0,.38);}
+.console::before{content:""; position:absolute; inset:5px; border:1px dashed rgba(100,227,187,.15); border-radius:12px; pointer-events:none;}
+.con-h{display:flex; justify-content:space-between; align-items:center; gap:10px; font:700 9.5px var(--mono); letter-spacing:.17em; color:#b9d2e3; text-transform:uppercase; padding:2px 3px 6px;}
+.con-h .live{display:flex; align-items:center; gap:7px;}
+.led{width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 10px var(--mint); display:inline-block; flex:none;}
+.con-h .date{color:#7b97ad; letter-spacing:.1em; font-size:8.5px;}
+.radar{display:block; width:100%; height:auto; margin:2px auto 0;}
+.radar text{font-family:var(--mono);}
+.radar .r-big{font:700 31px var(--disp); fill:#f4fafd;}
+.radar .r-small{font-weight:700; font-size:7.6px; fill:#64e3bb; letter-spacing:.17em;}
+.radar .r-tiny{font-size:6.8px; fill:#8fa8bd; letter-spacing:.02em;}
+.radar .r-node{font-weight:700; font-size:8.4px; fill:#dbebf5; letter-spacing:.12em;}
+.radar .r-coord{font-size:6.2px; fill:#6f8ba4; letter-spacing:.06em;}
+.con-stats{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:5px;}
+.con-stat{border:1px solid #1d3d56; border-radius:8px; padding:7px 9px 8px; background:rgba(5,17,29,.55);}
+.con-stat b{display:block; font:700 21px/1 var(--disp); color:var(--mint2); letter-spacing:.015em;}
+.con-stat span{display:block; margin-top:4px; font:600 7.6px var(--mono); letter-spacing:.12em; color:#7f9ab3; text-transform:uppercase; line-height:1.4;}
+.con-times{display:flex; gap:12px; justify-content:space-between; margin-top:8px; padding:8px 3px 0; border-top:1px dashed #1d3d56; font:8.8px var(--mono); color:#6f8ba4; letter-spacing:.05em;}
+.con-times b{color:#c7dce9; font-weight:700;}
+
+.stats{display:grid; grid-template-columns:repeat(4,1fr); margin-top:24px; border-top:1px solid #234660; border-bottom:1px solid #234660; background:linear-gradient(90deg, rgba(100,227,187,.06), rgba(121,203,244,.045) 46%, rgba(6,19,33,0));}
+.stat{padding:15px 20px 14px; border-left:1px solid rgba(35,70,96,.7);}
+.stat:first-child{border-left:0; padding-left:2px;}
+.stat .num{font:700 40px/1 var(--disp); color:#f4fafd; letter-spacing:-.005em;}
+.stat .num .u{font-size:18px; font-weight:600; color:#a9c6da; margin-left:3px; letter-spacing:.01em;}
+.stat .num .acc{color:var(--mint);}
+.stat .lab{margin-top:6px; font:700 9.5px var(--mono); letter-spacing:.15em; color:#c7dbe9; text-transform:uppercase;}
+.stat .sub{margin-top:3px; font:10px var(--mono); color:#7f9ab3; line-height:1.45;}
+
+/* ---------- isolated controls strip ---------- */
+.truth{display:flex; align-items:center; gap:18px; margin:22px 56px 0; padding:12px 18px; border:1px solid rgba(100,227,187,.33); border-left:3px solid var(--mint); border-radius:10px; background:linear-gradient(90deg, rgba(9,40,45,.74), rgba(8,26,40,.52));}
+.truth-k{flex:none; display:flex; align-items:center; gap:8px; font:700 9.5px var(--mono); letter-spacing:.18em; color:var(--mint); text-transform:uppercase; white-space:nowrap;}
+.truth-p{flex:1; font:12px/1.55 var(--body); color:#c8dbe8; margin:0;}
+.truth-p b{color:#f1f9fd; font-weight:600;}
+.truth-chips{flex:none; display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; max-width:330px;}
+.truth-chips span{font:600 8px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#a9d8d0; border:1px solid rgba(100,227,187,.28); background:rgba(6,30,32,.5); padding:4px 7px; border-radius:3px; white-space:nowrap;}
+
+/* ---------- lane ---------- */
+.lane{margin:22px 56px 0; position:relative; padding:22px 26px 21px; border:1px solid #1f3e58; border-radius:18px; background:linear-gradient(180deg, rgba(11,29,48,.9), rgba(6,19,32,.95)); box-shadow:0 26px 60px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.025); overflow:hidden;}
+.lane::before{content:""; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg, var(--accent), rgba(100,227,187,.18) 40%, transparent 82%);}
+.lane-x11{--accent:#64e3bb; --accent-soft:rgba(100,227,187,.1);}
+.lane-wl{--accent:#79cbf4; --accent-soft:rgba(121,203,244,.1);}
+.lane-head{display:flex; gap:18px; align-items:flex-start;}
+.lane-id{flex:none; width:86px; border-right:1px solid #23465f; padding-right:14px;}
+.lane-id .lbl{font:700 8.5px var(--mono); letter-spacing:.22em; color:#6f8ba4;}
+.lane-id .num{font:700 56px/.92 var(--disp); color:var(--accent); letter-spacing:-.01em; margin-top:6px;}
+.lane-id .of{font:8.5px var(--mono); color:#6f8ba4; margin-top:5px; letter-spacing:.1em;}
+.lane-main{flex:1; min-width:0;}
+.kicker{display:flex; align-items:center; gap:7px; font:700 9px var(--mono); letter-spacing:.19em; color:var(--accent); text-transform:uppercase; white-space:nowrap;}
+.kicker .kdot{width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 9px var(--accent); flex:none;}
+.kicker .dim{color:#6f8ba4;}
+.lane-main h2{font:700 42px/1.02 var(--disp); letter-spacing:-.012em; color:#f4fafd; margin:7px 0 0; white-space:nowrap;}
+.lane-main h2 .thin{color:var(--accent);}
+.lane-main h2 .sub{font:400 12.5px var(--mono); color:#7f9ab3; letter-spacing:.02em; margin-left:11px;}
+.goal{margin-top:8px; font:12.5px/1.5 var(--body); color:#b7cddd; max-width:820px;}
+.goal b{font:700 8px var(--mono); letter-spacing:.16em; color:var(--accent); margin-right:7px; vertical-align:1px;}
+.lane-meta{flex:none; display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end; max-width:438px; padding-top:2px;}
+.chip{font:600 8.6px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#a8c5d9; border:1px solid #274a64; background:rgba(7,23,38,.7); padding:4px 7px 3px; border-radius:4px; white-space:nowrap;}
+.chip.hot{color:var(--accent); border-color:var(--accent); background:var(--accent-soft); font-weight:700;}
+
+.evidence{display:grid; grid-template-columns:1.42fr 1fr; gap:18px; margin-top:18px; align-items:start;}
+.col-l,.col-r{min-width:0;}
+.col-r{display:flex; flex-direction:column; gap:15px;}
+
+.cap-head{display:flex; align-items:center; gap:8px; margin-bottom:7px; font:600 8.6px var(--mono); letter-spacing:.09em; text-transform:uppercase; color:#8fa8bd; min-height:19px; white-space:nowrap;}
+.real{flex:none; color:#04141a; background:linear-gradient(90deg,var(--accent),#c6f8e8); padding:3px 7px 2px; border-radius:3px; font:700 8px var(--mono); letter-spacing:.09em; text-transform:uppercase;}
+.lane-wl .real{background:linear-gradient(90deg,#79cbf4,#c9edff);}
+.cap-file{color:#e6f1f8; font-weight:700; letter-spacing:.01em; text-transform:none; font-size:9.6px;}
+.cap-what{color:#7f9ab3;}
+.cap-tech{margin-left:auto; color:#6f8ba4; font-size:8px; letter-spacing:.07em; white-space:nowrap;}
+.cap-note{font:10px/1.5 var(--mono); color:#8fa8bd; margin:7px 2px 0;}
+.cap-note b{color:#cfe1ee; font-weight:600;}
+
+.frame{position:relative; border-radius:9px; line-height:0; background:#0b1a2a; margin:2px 0 0; box-shadow:0 0 0 1px #31546f, 0 0 0 5px rgba(6,18,31,.92), 0 0 0 6px #1a3a53, 0 20px 44px rgba(0,0,0,.5);}
+.frame img{display:block; width:100%; height:auto; border-radius:8px;}
+.frame .ov{position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:8px;}
+
+/* vector overlays — drawn above real pixels */
+.tgt{position:absolute; border:1.5px solid rgba(100,227,187,.96); border-radius:3px; background:rgba(100,227,187,.085); box-shadow:0 0 0 1px rgba(4,14,24,.6), 0 0 14px rgba(100,227,187,.24), inset 0 0 10px rgba(100,227,187,.08);}
+.tgt.buf{border:1.5px dashed rgba(121,203,244,.82); background:rgba(121,203,244,.03); box-shadow:none; border-radius:5px;}
+.tgt.ghost{border:1px solid rgba(100,227,187,.42); background:rgba(100,227,187,.045); box-shadow:none;}
+.tgt.amber{border-color:rgba(255,188,116,.97); background:rgba(255,188,116,.09); box-shadow:0 0 0 1px rgba(4,14,24,.6), 0 0 16px rgba(255,188,116,.28), inset 0 0 12px rgba(255,188,116,.09);}
+.tgt.strong{border-color:rgba(185,244,228,1); background:rgba(100,227,187,.14); box-shadow:0 0 0 1px rgba(4,14,24,.65), 0 0 18px rgba(100,227,187,.34), inset 0 0 12px rgba(100,227,187,.12);}
+.ovtag{position:absolute; line-height:1; font:700 8.5px var(--mono); letter-spacing:.05em; color:#b9f4e4; background:rgba(5,16,28,.92); border:1px solid rgba(100,227,187,.5); border-radius:4px; padding:4px 7px 3px; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,.4);}
+.ovtag.buf{color:#bfeaff; border-color:rgba(121,203,244,.55);}
+.ovtag.amber{color:#ffe0bf; border-color:rgba(255,188,116,.6);}
+
+.reticle{position:absolute; width:34px; height:34px; transform:translate(-50%,-50%); border-radius:50%; border:2px solid #ffd7a6; box-shadow:0 0 0 7px rgba(255,188,116,.17), 0 0 22px rgba(255,188,116,.62);}
+.reticle::before,.reticle::after{content:""; position:absolute; background:rgba(255,227,194,.9);}
+.reticle::before{left:50%; top:-15px; width:1.5px; height:64px; transform:translateX(-50%);}
+.reticle::after{top:50%; left:-15px; height:1.5px; width:64px; transform:translateY(-50%);}
+.reticle i{position:absolute; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px; background:#fff; border-radius:50%; box-shadow:0 0 10px #ffbc74;}
+
+.callout{position:absolute; line-height:1.45; background:rgba(5,16,28,.94); border:1px solid rgba(255,188,116,.55); border-left:3px solid var(--amber); border-radius:6px; padding:8px 11px 9px; box-shadow:0 10px 26px rgba(0,0,0,.5); max-width:88%;}
+.callout.sky{border-color:rgba(121,203,244,.5); border-left-color:var(--sky);}
+.co-h{display:flex; align-items:center; gap:6px; font:700 8.5px var(--mono); letter-spacing:.12em; color:#ffd9b0; text-transform:uppercase; margin-bottom:4px; white-space:nowrap;}
+.callout.sky .co-h{color:#c2ebff;}
+.co-h .cd{width:5px; height:5px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); flex:none;}
+.callout.sky .co-h .cd{background:var(--sky); box-shadow:0 0 8px var(--sky);}
+.co-h .co-step{margin-left:auto; color:#8fa8bd; letter-spacing:.08em;}
+.co-code{font:700 10px/1.5 var(--mono); color:#fff1e2; letter-spacing:.01em; white-space:nowrap;}
+.co-line{font:9.2px/1.6 var(--mono); color:#c7d9e6; margin-top:1px;}
+.co-line b{color:#f6fbff; font-weight:700;}
+.co-line.dim{color:#8fa8bd;}
+
+/* hitbox legend */
+.legend{margin-top:11px; border:1px solid #1d3c55; border-radius:9px; background:rgba(6,20,33,.62); padding:9px 12px 8px;}
+.lg-h{display:flex; align-items:baseline; gap:8px; font:700 8.3px var(--mono); letter-spacing:.13em; color:var(--accent); text-transform:uppercase; padding-bottom:5px;}
+.lg-h span{color:#7f9ab3; font-weight:500; letter-spacing:.02em; text-transform:none; font-size:8.8px; white-space:nowrap;}
+.lg-rows{display:block;}
+.lg-row{display:flex; align-items:baseline; gap:8px; padding:4px 0; border-top:1px dashed rgba(100,227,187,.13);}
+.lg-tag{flex:none; font:700 8px var(--mono); color:#04141a; background:var(--mint); padding:2.5px 4px 2px; border-radius:3px; letter-spacing:.04em; line-height:1; min-width:23px; text-align:center;}
+.lg-tag.amber{background:var(--amber);}
+.lg-tag.sky{background:var(--sky);}
+.lg-name{flex:none; font:700 9.8px var(--body); color:#e9f3fa; min-width:82px;}
+.lg-d{flex:1; font:8.8px/1.45 var(--mono); color:#9db6c9;}
+.lg-d b{color:#dcebf5; font-weight:700;}
+.lg-foot{margin-top:5px; padding-top:5px; border-top:1px dashed rgba(100,227,187,.13); font:8.4px/1.5 var(--mono); color:#7f9ab3;}
+.lg-foot b{color:#b7cddd; font-weight:600;}
+
+/* ---------- what the app received ---------- */
+.rcv{margin-top:15px; border:1px solid rgba(100,227,187,.36); border-radius:12px; background:linear-gradient(180deg, rgba(9,42,40,.86), rgba(6,24,31,.94)); box-shadow:inset 0 0 48px rgba(100,227,187,.05), 0 14px 36px rgba(0,0,0,.32); padding:13px 15px 12px; position:relative; overflow:hidden;}
+.rcv::before{content:""; position:absolute; inset:0; background:repeating-linear-gradient(180deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px); pointer-events:none;}
+.rcv-h{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font:700 10px var(--mono); letter-spacing:.16em; color:#c6f7e8; text-transform:uppercase;}
+.rcv-h .rled{width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 11px var(--mint); flex:none;}
+.rcv-h .rcv-src{margin-left:auto; color:#7f9ab3; font-weight:500; letter-spacing:.03em; text-transform:none; font-size:8.6px; white-space:nowrap;}
+.rcv-ok{display:flex; align-items:center; gap:7px; margin-top:6px; font:700 9px var(--mono); color:#061a17; background:linear-gradient(90deg,#64e3bb,#a5f3d9); border-radius:4px; padding:5px 8px 4px; letter-spacing:.07em; text-transform:uppercase; width:fit-content;}
+.rcv-ok .sep{opacity:.45;}
+.rcv-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:9px;}
+.rtile{border:1px solid #1d4a50; border-radius:8px; background:rgba(4,18,25,.62); padding:8px 10px 8px;}
+.rt-k{display:flex; justify-content:space-between; align-items:baseline; gap:6px; font:700 8px var(--mono); letter-spacing:.14em; color:#7fd1bd; text-transform:uppercase;}
+.rt-k .rt-flag{color:#6f8ba4; letter-spacing:.04em; font-weight:500; text-transform:none; font-size:8px;}
+.rt-big{margin-top:4px; font:700 21px/1.15 var(--mono); color:#e8fbf5; letter-spacing:-.015em; display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; white-space:nowrap;}
+.rt-big .arrow{color:#4f7f8f; font-size:14px; font-weight:400;}
+.rt-big .rt-u{font-size:11px; font-weight:600; color:#9fc9c3; letter-spacing:.02em;}
+.rt-big .amb{color:var(--amber);}
+.rt-big .mnt{color:var(--mint);}
+.rt-big.sm{font-size:17px;}
+.rt-big .txt{font-family:var(--disp); font-weight:700; font-size:20px; letter-spacing:.01em;}
+.rt-s{margin-top:4px; font:8.7px/1.5 var(--mono); color:#93b3b8;}
+.rt-s b{color:#d5ece8; font-weight:700;}
+.rt-s .ok{color:var(--mint); font-weight:700;}
+.rcv-tail{margin-top:9px; border:1px solid #1d4a50; border-radius:8px; background:rgba(3,14,21,.72); padding:8px 10px 7px;}
+.tail-h{display:flex; align-items:baseline; gap:8px; font:700 8.2px var(--mono); letter-spacing:.13em; color:#8ad7c5; text-transform:uppercase; margin-bottom:4px;}
+.tail-h span{color:#6f8ba4; font-weight:500; letter-spacing:.02em; text-transform:none; font-size:8.3px; margin-left:auto; white-space:nowrap;}
+.rcv-tail pre{margin:0; font:9.8px/1.58 var(--mono); color:#d9ece8; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;}
+.rcv-tail pre .dim{color:#7fa39f;}
+
+/* ---------- action tape ---------- */
+.tape-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:19px;}
+.tape-title{font:700 10.5px var(--mono); letter-spacing:.2em; color:#e8f2f9; text-transform:uppercase;}
+.tleg{display:flex; align-items:center; gap:6px; font:8.8px var(--mono); color:#8fa8bd; letter-spacing:.02em;}
+.sw{width:8px; height:8px; border-radius:2px; background:var(--mint); display:inline-block;}
+.sw.fb{background:var(--amber);}
+.tape-hint{margin-left:auto; font:8px var(--mono); color:#6f8ba4; letter-spacing:.09em; text-transform:uppercase; white-space:nowrap;}
+.tape{display:grid; gap:7px; margin-top:8px;}
+.tape.x11{grid-template-columns:repeat(7, minmax(0,1fr));}
+.tape.wl{grid-template-columns:repeat(5, minmax(0,1fr));}
+.step{border:1px solid #1e3d55; border-top:2px solid var(--mint); border-radius:8px; background:linear-gradient(180deg,#10283e,#0a1d30); padding:9px 9px 9px; display:flex; flex-direction:column; position:relative; min-height:158px;}
+.step.fb{border-top-color:var(--amber);}
+.s-top{display:flex; align-items:center; gap:5px; min-height:22px;}
+.s-no{font:700 21px/1 var(--disp); color:var(--mint2); letter-spacing:.005em; flex:none;}
+.step.fb .s-no{color:#ffd2a3;}
+.s-badge{font:700 7.5px var(--mono); letter-spacing:.07em; padding:3px 5px 2px; border-radius:3px; border:1px solid rgba(100,227,187,.34); color:#9df0d7; background:rgba(100,227,187,.08); white-space:nowrap; line-height:1;}
+.step.fb .s-badge{border-color:rgba(255,188,116,.42); color:#ffd2a3; background:rgba(255,188,116,.08);}
+.s-ms{margin-left:auto; font:8.6px var(--mono); color:#8fa8bd; white-space:nowrap; letter-spacing:.01em;}
+.s-act{margin-top:7px; font:600 13.4px/1.3 var(--body); color:#f1f8fc; letter-spacing:-.005em;}
+.s-act .q{color:var(--mint2); font-weight:600;}
+.step.fb .s-act .q{color:#ffd9b8;}
+.s-sub{margin-top:4px; font:8.7px/1.48 var(--mono); color:#8fa8bd; overflow-wrap:anywhere;}
+.s-delta{margin-top:auto; padding-top:6px; border-top:1px dashed #23445c; font:8.7px/1.48 var(--mono); color:#cfe3f0;}
+.s-delta .dl{display:inline-block; font:700 7.2px var(--mono); letter-spacing:.09em; color:#04141a; background:var(--mint); border-radius:2px; padding:1.5px 4px 1px; margin-right:4px; vertical-align:1px; white-space:nowrap;}
+.step.fb .s-delta .dl{background:var(--amber);}
+.step .s-delta.neutral .dl{background:#7f9ab3; color:#061321;}
+.step .s-delta.neutral{color:#a9c0d2;}
+
+/* ---------- notes ---------- */
+.notes{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:11px;}
+.note{border:1px solid #1c3b53; border-radius:8px; background:rgba(6,19,32,.6); padding:8px 10px 8px; font:9.8px/1.55 var(--body); color:#a9c2d4;}
+.note b{display:flex; align-items:center; gap:6px; font:700 7.8px var(--mono); letter-spacing:.15em; color:var(--accent); margin-bottom:3px; text-transform:uppercase;}
+.note b::before{content:""; width:4px; height:4px; background:var(--accent); border-radius:1px; flex:none;}
+.note strong{color:#dcebf5; font-weight:600;}
+
+/* ---------- footer ---------- */
+.footer{margin:26px 56px 0; padding:22px 0 26px; border-top:1px solid #23455e;}
+.foot-head{display:flex; align-items:flex-end; gap:26px;}
+.foot-title{font:700 40px/1 var(--disp); letter-spacing:-.01em; color:#f4fafd; white-space:nowrap;}
+.foot-title .acc{color:var(--mint);}
+.foot-disc{flex:1; font:10.5px/1.6 var(--mono); color:#8fa8bd; padding-bottom:2px;}
+.foot-disc b{color:#d6e8f3; font-weight:700;}
+.methods{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px;}
+.mcard{position:relative; border:1px solid #1f3e57; border-radius:10px; background:linear-gradient(180deg, rgba(10,27,45,.6), rgba(6,19,32,.5)); padding:12px 14px 12px; overflow:hidden;}
+.mcard .mnum{position:absolute; right:10px; top:4px; font:700 44px/1 var(--disp); color:rgba(121,203,244,.09); letter-spacing:-.02em;}
+.mcard h3{display:flex; align-items:center; gap:8px; margin:0 0 5px; font:700 9.5px var(--mono); letter-spacing:.19em; color:var(--mint); text-transform:uppercase;}
+.mcard h3 .mdot{width:5px; height:5px; border-radius:50%; background:var(--mint);}
+.mcard p{margin:0; font:11px/1.6 var(--body); color:#b6ccdc;}
+.mcard p b{color:#ecf5fa; font-weight:600;}
+.prov{display:grid; grid-template-columns:1.32fr 1fr; gap:8px 22px; margin-top:15px; padding-top:12px; border-top:1px dashed #1f3e57;}
+.prov .pv{display:flex; gap:9px; align-items:baseline; font:8.8px/1.62 var(--mono); color:#809bb0;}
+.prov .pv b{flex:none; font:700 7.8px var(--mono); letter-spacing:.16em; color:#6fb3ad; width:76px; text-transform:uppercase;}
+.prov .pv .c{color:#b9cede;}
+.prov .pv .g{color:#64e3bb;}
+.prov .pv .w{color:#ffd2a3;}
+.foot-bot{display:flex; justify-content:space-between; align-items:center; gap:20px; margin-top:14px; padding-top:11px; border-top:1px solid #1c3b53; font:700 8px var(--mono); letter-spacing:.15em; color:#617e96; text-transform:uppercase;}
+.foot-bot .right{color:#7f9ab3; letter-spacing:.08em; font-weight:500; text-transform:none; font-size:8.6px;}
+
+/* ============================================================
+   HOW OUR ONE WORKS · the runtime loop behind this trace
+   Pure CSS + inline SVG explanation. No app pixels, no mock UI.
+   ============================================================ */
+.how{margin:22px 56px 0; position:relative; padding:22px 26px 22px; border:1px solid #1f3e58; border-radius:18px; overflow:hidden; --how-accent:var(--mint);
+  background:radial-gradient(720px 300px at 6% 0%, rgba(100,227,187,.09), transparent 64%),radial-gradient(720px 300px at 96% 100%, rgba(255,188,116,.06), transparent 64%),linear-gradient(180deg, rgba(13,32,52,.94), rgba(5,17,30,.97));
+  box-shadow:0 26px 60px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.025);}
+.how::before{content:""; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg, var(--how-accent), rgba(100,227,187,.2) 42%, transparent 84%);}
+.how a{color:#78e5c9; text-decoration:none; font-weight:600;}
+.how a:hover{text-decoration:underline;}
+.how-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px 30px; flex-wrap:wrap;}
+.how-kicker{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font:700 9.5px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--how-accent);}
+.how-kicker .sep{color:#3f617b;}
+.how-kicker .dim{color:#7f9ab3;}
+.how h2{font:700 40px/1.02 var(--disp); letter-spacing:-.012em; color:#f4fafd; margin:8px 0 0; white-space:nowrap;}
+.how h2 .g{background:linear-gradient(100deg,#c8f9e9 0%,#64e3bb 42%,#79cbf4 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.how-deck{flex:1 1 360px; max-width:640px; font:12.6px/1.62 var(--body); color:#b7cddd; margin:0 0 3px;}
+.how-deck b{color:#eef7fc; font-weight:600;}
+.how-deck code{font:500 11px/1.45 var(--mono); color:#9fe9d6;}
+
+/* the 8-stage loop */
+.how-loop{margin-top:17px; border:1px solid #22455f; border-radius:15px; overflow:hidden; background:linear-gradient(180deg, rgba(9,25,43,.92), rgba(4,15,27,.96));}
+.how-loop-bar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:9px 16px; border-bottom:1px solid #1e3d56; background:rgba(8,25,43,.9); font:700 8.8px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:#9db7ca;}
+.how-loop-bar b{color:var(--how-accent); font-weight:700;}
+.how-legend{display:flex; gap:14px; flex-wrap:wrap; align-items:center; font:600 8px var(--mono); letter-spacing:.08em; color:#9db7ca; text-transform:uppercase;}
+.how-legend span{display:inline-flex; align-items:center; gap:6px; white-space:nowrap;}
+.how-legend i{width:9px; height:9px; border-radius:2px; display:inline-block;}
+.how-svg{display:block; width:100%; height:auto; font-family:var(--body);}
+.how-svg text{fill:#eef5ff;}
+.how-svg .ol-path{font:700 10px var(--mono); letter-spacing:1.7px;}
+.how-svg .ol-k{font:700 10.5px var(--mono); letter-spacing:1.15px;}
+.how-svg .ol-no{font:700 11.5px var(--mono);}
+.how-svg .ol-title{font-family:var(--disp); font-size:24px; font-weight:700; letter-spacing:-.012em;}
+.how-svg .ol-line{font-size:13.2px; fill:#c7d8e8;}
+.how-svg .ol-wire{fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.how-svg .ol-label{font:600 10.5px var(--mono); letter-spacing:.2px;}
+.how-svg .ol-note{font:600 11px var(--mono); letter-spacing:.2px; fill:#c5d6e8;}
+
+/* two ways to drive the same loop */
+.how-modes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+.how-mode{border:1px solid #22455f; border-radius:12px; background:linear-gradient(180deg, rgba(15,37,59,.82), rgba(6,20,34,.88)); padding:11px 14px 12px; min-width:0;}
+.how-mode.b{border-color:#264d68;}
+.hm-h{display:flex; align-items:center; gap:8px; font:700 8.2px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#9db7ca;}
+.hm-tag{background:var(--how-accent); color:#04141a; border-radius:3px; padding:3px 6px 2px; font-weight:700; letter-spacing:.1em;}
+.how-mode.b .hm-tag{background:#79cbf4;}
+.hm-live{margin-left:auto; color:#7f9ab3; font-weight:500; letter-spacing:.06em;}
+.how-mode h3{font:700 14px/1.4 var(--mono); color:#f2fafd; margin:8px 0 6px; letter-spacing:0;}
+.how-mode h3 code{font:600 12.4px/1.4 var(--mono); color:#b9f4e4; background:rgba(100,227,187,.08); border:1px solid rgba(100,227,187,.2); border-radius:4px; padding:1px 5px;}
+.how-mode.b h3 code{color:#c8ecff; background:rgba(121,203,244,.08); border-color:rgba(121,203,244,.22);}
+.how-mode p{margin:0; font:11.2px/1.62 var(--body); color:#b2c9da;}
+.how-mode p b{color:#eef7fc; font-weight:600;}
+.how-mode p code{font:500 10.4px/1.4 var(--mono); color:#9fe9d6;}
+
+/* this trace, mapped onto the loop */
+.how-map{margin-top:12px; border:1px solid #22455f; border-radius:14px; background:rgba(5,18,31,.72); padding:12px 14px 13px;}
+.how-map-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; font:700 9px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:#e8f2f9;}
+.how-map-head .hms{color:#8fa8bd; font-weight:500; letter-spacing:.02em; text-transform:none; font-size:9.4px;}
+.how-map-head .hms b{color:#cfe2ef; font-weight:600;}
+.how-map-head .hmhint{margin-left:auto; color:#6f8ba4; font-weight:500; letter-spacing:.04em; font-size:8.4px; text-transform:none; white-space:nowrap;}
+.how-route{margin-top:10px; border:1px solid #1d3c55; border-radius:11px; background:linear-gradient(180deg, rgba(11,30,49,.72), rgba(5,18,31,.82)); padding:10px 12px 11px; --ra:#64e3bb;}
+.how-route.x11{--ra:#64e3bb;} .how-route.wl{--ra:#79cbf4;} .how-route.gimp{--ra:#ffbc74;}
+.hr-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font:700 8.4px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ra);}
+.hr-head b{font-weight:700; letter-spacing:.16em;}
+.hr-head span{color:#a9c2d4; letter-spacing:.05em;}
+.hr-head em{font-style:normal; color:#8fa8bd; font-weight:500; letter-spacing:.03em;}
+.hr-head .pass{margin-left:auto; font:700 8.4px var(--mono); color:#04141a; background:linear-gradient(90deg,var(--ra),#e9fbf5); border-radius:3px; padding:3px 7px 2px; letter-spacing:.08em; white-space:nowrap;}
+.hr-chain{display:flex; align-items:stretch; margin-top:8px; gap:0;}
+.hrn{flex:1 1 0; min-width:0; border:1px solid #1e3d55; border-top:2px solid #64e3bb; border-radius:8px; background:linear-gradient(180deg,#10283e,#0a1d30); padding:7px 8px 8px;}
+.hrn.mint{border-top-color:#64e3bb;} .hrn.amber{border-top-color:#ffbc74;} .hrn.sky{border-top-color:#79cbf4;}
+.hrn-k{display:block; font:700 7.3px var(--mono); letter-spacing:.11em; color:#8fa8bd; text-transform:uppercase;}
+.hrn.mint .hrn-k{color:#9df0d7;} .hrn.amber .hrn-k{color:#ffd2a3;} .hrn.sky .hrn-k{color:#bfeaff;}
+.hrn b{display:block; font:600 11.2px/1.3 var(--body); color:#f1f8fc; margin:3px 0; letter-spacing:-.005em;}
+.hrn-d{display:block; font:8.2px/1.47 var(--mono); color:#9db6c9; overflow-wrap:anywhere;}
+.hrn-d code{font:500 8.2px var(--mono); color:#b9e9dc;}
+.hrar{flex:none; width:17px; display:grid; place-items:center; color:#4f7f8f; font:700 12px var(--mono);}
+.how-route.gimp .hrar{width:14px;}
+.how-route.gimp .hrn{padding:7px 7px 8px;}
+
+/* why isolated, why independent, why fail closed */
+.how-why{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px;}
+.hw{border:1px solid #1e3d55; border-radius:10px; background:rgba(7,22,38,.62); padding:9px 12px 10px; min-width:0;}
+.hw-k{display:flex; align-items:center; gap:6px; font:700 8px var(--mono); letter-spacing:.15em; text-transform:uppercase; color:var(--how-accent);}
+.hw-k::before{content:""; width:4px; height:4px; background:var(--how-accent); border-radius:1px; flex:none;}
+.hw .hw-t{display:block; font:600 12.8px/1.3 var(--body); color:#eef7fc; margin:4px 0 3px;}
+.hw p{margin:0; font:10.4px/1.56 var(--body); color:#a9c2d4;}
+.hw p b{color:#dcebf5; font-weight:600;}
+.hw code{font:500 9.6px var(--mono); color:#9fe9d6;}
+
+
+/* inline "how it works" jump chip + per-poster accent overrides */
+.htag.link{text-decoration:none; color:#b9f4e4; border-color:rgba(100,227,187,.45); background:rgba(100,227,187,.08); font-weight:700;}
+.htag.link:hover{border-color:#64e3bb; color:#fff;}
+.gposter .htag.link{color:#ffe0bf; border-color:rgba(255,188,116,.45); background:rgba(255,188,116,.08);}
+.gposter .htag.link:hover{border-color:#ffbc74; color:#fff;}
+.gposter .how{--how-accent:var(--amber); border-color:#3b3a3b; background:radial-gradient(720px 300px at 6% 0%, rgba(255,188,116,.09), transparent 64%),radial-gradient(720px 300px at 96% 100%, rgba(100,227,187,.06), transparent 64%),linear-gradient(180deg, rgba(20,31,44,.95), rgba(5,17,30,.97));}
+.gposter .how h2 .g{background:linear-gradient(100deg,#ffe7cc 0%,#ffbc74 42%,#64e3bb 100%); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.gposter .how-deck b{color:#fff3e4;}
+.gposter .hm-tag{color:#1c1206;}
+.gposter .how-legend i{box-shadow:none;}
+</style>
+</head>
+<body>
+<main class="poster" id="poster">
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="topbar">
+      <div class="tb-l"><b>META RESEARCH</b><span class="slash">/</span><span>HYBRID UI AGENT</span><span class="slash">/</span><span class="dim">REAL-APP EVIDENCE</span></div>
+      <div class="tb-r"><span class="pill">EVIDENCE 03</span><span>CONTROL TRACE</span><span class="slash">/</span><span class="dt">2026-12-23</span></div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>MISSION_CONTROL.md</span><span class="sep">//</span><span>FIELD EVIDENCE</span><span class="sep">//</span><span class="dim">REAL APP: MOUSEPAD 0.6.1</span></div>
+        <h1>CONTROL <span class="g">TRACE</span></h1>
+        <p class="deck">A real Mousepad window. A real document. <b>A real disk write.</b></p>
+        <p class="subdeck">The installed <b>Mousepad 0.6.1</b> text editor, driven end to end on two private desktops — X11 on Xvfb and native Wayland on headless Sway. Every screenshot below is a real capture; every “received” value was read back from the app’s text buffer, its window title, and the file on disk.</p>
+        <div class="htags"><span class="htag real"><i></i> REAL APP · MOUSEPAD 0.6.1</span><span class="htag">AT-SPI2</span><span class="htag">xwd · xdotool</span><span class="htag">grim · wtype</span><span class="htag">buffer == disk == expected</span><a class="htag link" href="#how-it-works">HOW IT WORKS ↓</a></div>
+      </div>
+
+      <div class="console">
+        <div class="con-h"><span class="live"><span class="led"></span> RUN MONITOR</span><span class="date">02 RUNS · 12 STEPS</span></div>
+        <svg class="radar" viewBox="0 0 360 292" aria-hidden="true">
+          <defs>
+            <radialGradient id="rglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#64e3bb" stop-opacity=".20"/><stop offset="1" stop-color="#64e3bb" stop-opacity="0"/></radialGradient>
+            <linearGradient id="rsweep" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#64e3bb" stop-opacity="0"/><stop offset="1" stop-color="#64e3bb" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="rsweep2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#79cbf4" stop-opacity="0"/><stop offset="1" stop-color="#79cbf4" stop-opacity=".16"/></linearGradient>
+          </defs>
+          <circle cx="180" cy="144" r="138" fill="url(#rglow)"/>
+          <circle cx="180" cy="144" r="131" fill="none" stroke="#21445f"/>
+          <circle cx="180" cy="144" r="131" fill="none" stroke="#2f5877" stroke-width="8" stroke-dasharray="1.2 12" opacity=".55"/>
+          <circle cx="180" cy="144" r="100" fill="none" stroke="#193a53"/>
+          <circle cx="180" cy="144" r="66" fill="none" stroke="#173650" stroke-dasharray="2 6"/>
+          <circle cx="180" cy="144" r="34" fill="none" stroke="#1c3e59"/>
+          <line x1="49" y1="144" x2="311" y2="144" stroke="#17364f" stroke-dasharray="2 7"/>
+          <line x1="180" y1="13" x2="180" y2="275" stroke="#17364f" stroke-dasharray="2 7"/>
+          <path d="M180 144 L 251 57 A 131 131 0 0 1 298 144 Z" fill="url(#rsweep)"/>
+          <path d="M180 144 L 62 144 A 131 131 0 0 1 74 94 Z" fill="url(#rsweep2)"/>
+          <g><circle cx="248" cy="101" r="5" fill="#64e3bb"/><circle cx="248" cy="101" r="11" fill="none" stroke="#64e3bb" stroke-opacity=".55"/><text x="263" y="105" class="r-node">X11</text><text x="263" y="116" class="r-coord">xwd · 7 steps</text></g>
+          <g><circle cx="103" cy="196" r="5" fill="#79cbf4"/><circle cx="103" cy="196" r="11" fill="none" stroke="#79cbf4" stroke-opacity=".55"/><text x="60" y="220" class="r-node">WAYLAND</text><text x="60" y="231" class="r-coord">grim · 5 steps</text></g>
+          <text x="180" y="147" text-anchor="middle" class="r-big">2 / 2</text>
+          <text x="180" y="161" text-anchor="middle" class="r-small">FILES MATCH</text>
+          <text x="180" y="172" text-anchor="middle" class="r-tiny">buffer = disk = expected</text>
+        </svg>
+        <div class="con-stats">
+          <div class="con-stat"><b>786 / 731</b><span>final buffer chars · X11 / WAYLAND</span></div>
+          <div class="con-stat"><b>0</b><span>trace warnings · 12 / 12 steps ok</span></div>
+        </div>
+        <div class="con-times"><span>X11 <b>7.01 s</b> · 7 steps</span><span>WAYLAND <b>8.07 s</b> · 5 steps</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num"><span class="acc">2</span></div><div class="lab">real-app runs</div><div class="sub">Mousepad 0.6.1 · isolated displays only</div></div>
+      <div class="stat"><div class="num">12</div><div class="lab">agent actions</div><div class="sub">7 X11 + 5 Wayland · 0 trace warnings</div></div>
+      <div class="stat"><div class="num"><span class="acc">2/2</span></div><div class="lab">buffer = disk = expected</div><div class="sub">sha256-exact final files · 786 + 731 chars</div></div>
+      <div class="stat"><div class="num">15.09<span class="u">s</span></div><div class="lab">measured step time</div><div class="sub">Σ 7.01 s X11 + 8.07 s Wayland · includes wtype 4.73 s</div></div>
+    </div>
+  </header>
+
+  <!-- ================= ISOLATED CONTROLS ================= -->
+  <section class="truth">
+    <div class="truth-k"><span class="led"></span>ISOLATED CONTROLS</div>
+    <p class="truth-p">X11 ran on a <b>private Xvfb</b> X server over loopback TCP (127.0.0.1:80); Wayland ran on a <b>private headless Sway/wlroots</b> compositor (wayland-1, /tmp/sway-runtime). Only <b>xdotool/xwd</b> and <b>wtype/grim</b> touched those displays. <b>No visible WSLg window</b> was opened or focused; the user’s desktop was never touched.</p>
+    <div class="truth-chips"><span>REAL APP · Mousepad 0.6.1</span><span>no WSLg window</span><span>user desktop untouched</span></div>
+  </section>
+
+  <!-- ================= HOW OUR ONE WORKS ================= -->
+  <section class="how" id="how-it-works" aria-labelledby="how-h">
+    <div class="how-head">
+      <div>
+        <div class="how-kicker"><span class="led"></span>HOW OUR ONE WORKS <span class="sep">//</span> HYBRID_UI · MCP STDIO <span class="sep">//</span> <span class="dim">THE LOOP BEHIND THIS TRACE</span></div>
+        <h2 id="how-h">ONE LOOP. <span class="g">REAL APP. REAL PROOF.</span></h2>
+      </div>
+      <p class="how-deck">An external agent — DSH or any MCP client — never pokes the desktop directly. It calls the <b>hybrid_ui</b> MCP server; the server acts only on what the real app exposes, only inside policy, then <b>re-reads the app and the disk</b> before it reports anything. The two lanes below are that loop, step for step.</p>
+    </div>
+
+    <div class="how-loop">
+      <div class="how-loop-bar"><span><b>THE LOOP</b> &nbsp;·&nbsp; 8 STAGES &nbsp;·&nbsp; REQUEST → REAL APP → PROOF &nbsp;·&nbsp; NOTHING TRUSTED UNTIL RE-READ</span><span class="how-legend"><span><i style="background:#64e3bb"></i>AT-SPI semantic</span><span><i style="background:#ffbc74"></i>policy / fallback</span><span><i style="background:#79cbf4"></i>observe / verify</span></span></div>
+      <svg class="how-svg" viewBox="0 0 1436 540" role="img" aria-labelledby="howTitle howDesc">
+        <title id="howTitle">How the hybrid_ui runtime works end to end</title>
+        <desc id="howDesc">An eight-stage loop. An external agent or DSH calls the hybrid_ui MCP server over stdio. The server observes the real AT-SPI tree, applies a default-deny safety policy (allowlist mousepad and gimp, pixel fallback off, trusted hitboxes), acts semantically first with policy-gated explicit fallbacks, drives the real app on an isolated display, re-observes and independently verifies buffer, disk or pixel truth, and returns trace evidence to the agent. IDs are snapshot-scoped.</desc>
+        <defs>
+          <pattern id="howDots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9db5d0" opacity=".16"/></pattern>
+          <linearGradient id="howCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#183149"/><stop offset="1" stop-color="#0e2237"/></linearGradient>
+          <marker id="howArrMint" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#64e3bb"/></marker>
+          <marker id="howArrSky" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#79cbf4"/></marker>
+          <marker id="howArrAmber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#ffbc74"/></marker>
+        </defs>
+        <rect width="1436" height="540" fill="url(#howDots)"/>
+        <text x="38" y="27" class="ol-path" style="fill:#8fd9c4">THE ACTION PATH →</text>
+        <text x="1398" y="27" class="ol-path" text-anchor="end" style="fill:#8ecde9">← THE PROOF PATH</text>
+
+        <!-- 01 · agent -->
+        <rect x="38" y="44" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#4a466e" stroke-width="1.3"/>
+        <circle cx="68" cy="74" r="15" fill="#0b1c2e" stroke="#b7a5ff" stroke-width="1.3"/><text x="68" y="78.5" text-anchor="middle" class="ol-no" style="fill:#cfc4ff">01</text>
+        <text x="92" y="78.5" class="ol-k" style="fill:#b7a5ff">AGENT</text>
+        <text x="58" y="120" class="ol-title">External agent</text>
+        <text x="58" y="146" class="ol-line">DSH — or any MCP client</text>
+        <text x="58" y="164" class="ol-line">asks through tools; never</text>
+        <text x="58" y="182" class="ol-line">touches the desktop directly</text>
+
+        <!-- 02 · MCP tool -->
+        <rect x="388" y="44" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#355b7a" stroke-width="1.3"/>
+        <circle cx="418" cy="74" r="15" fill="#0b1c2e" stroke="#79cbf4" stroke-width="1.3"/><text x="418" y="78.5" text-anchor="middle" class="ol-no" style="fill:#a8dcfa">02</text>
+        <text x="442" y="78.5" class="ol-k" style="fill:#79cbf4">MCP TOOL</text>
+        <text x="408" y="120" class="ol-title">hybrid_ui</text>
+        <text x="408" y="146" class="ol-line">stdio JSON-RPC 2.0 tools</text>
+        <text x="408" y="164" class="ol-line">ui_snapshot · ui_act</text>
+        <text x="408" y="182" class="ol-line">ui_demo_mousepad / ui_demo_gimp</text>
+
+        <!-- 03 · observe -->
+        <rect x="738" y="44" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#355b7a" stroke-width="1.3"/>
+        <circle cx="768" cy="74" r="15" fill="#0b1c2e" stroke="#79cbf4" stroke-width="1.3"/><text x="768" y="78.5" text-anchor="middle" class="ol-no" style="fill:#a8dcfa">03</text>
+        <text x="792" y="78.5" class="ol-k" style="fill:#79cbf4">OBSERVE</text>
+        <text x="758" y="120" class="ol-title">Real AT-SPI tree</text>
+        <text x="758" y="146" class="ol-line">roles · names · states · actions</text>
+        <text x="758" y="164" class="ol-line">hitbox = Component bounds</text>
+        <text x="758" y="182" class="ol-line">IDs scoped to this snapshot</text>
+
+        <!-- 04 · policy -->
+        <rect x="1088" y="44" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#6b5839" stroke-width="1.3"/>
+        <circle cx="1118" cy="74" r="15" fill="#0b1c2e" stroke="#ffbc74" stroke-width="1.3"/><text x="1118" y="78.5" text-anchor="middle" class="ol-no" style="fill:#ffd9b0">04</text>
+        <text x="1142" y="78.5" class="ol-k" style="fill:#ffbc74">POLICY GATE</text>
+        <text x="1108" y="120" class="ol-title">Default deny</text>
+        <text x="1108" y="146" class="ol-line">allowlist: mousepad, gimp</text>
+        <text x="1108" y="164" class="ol-line">pixel fallback: OFF</text>
+        <text x="1108" y="182" class="ol-line">trusted hitbox · else refuse</text>
+
+        <!-- 05 · act -->
+        <rect x="1088" y="304" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#2f6b61" stroke-width="1.3"/>
+        <circle cx="1118" cy="334" r="15" fill="#0b1c2e" stroke="#64e3bb" stroke-width="1.3"/><text x="1118" y="338.5" text-anchor="middle" class="ol-no" style="fill:#a9f4e0">05</text>
+        <text x="1142" y="338.5" class="ol-k" style="fill:#64e3bb">ACT</text>
+        <text x="1108" y="380" class="ol-title">Semantic first</text>
+        <text x="1108" y="406" class="ol-line">focus · set_text · invoke</text>
+        <text x="1108" y="424" class="ol-line">explicit fallback only:</text>
+        <text x="1108" y="442" class="ol-line">xdotool keys / click · wtype</text>
+
+        <!-- 06 · real app -->
+        <rect x="738" y="304" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#2f6b61" stroke-width="1.3"/>
+        <circle cx="768" cy="334" r="15" fill="#0b1c2e" stroke="#64e3bb" stroke-width="1.3"/><text x="768" y="338.5" text-anchor="middle" class="ol-no" style="fill:#a9f4e0">06</text>
+        <text x="792" y="338.5" class="ol-k" style="fill:#64e3bb">REAL APP</text>
+        <text x="758" y="380" class="ol-title">Mousepad · GIMP</text>
+        <text x="758" y="406" class="ol-line">real 0.6.1 / 2.10.36 installs</text>
+        <text x="758" y="424" class="ol-line">private Xvfb / headless Sway</text>
+        <text x="758" y="442" class="ol-line">no visible WSLg window</text>
+
+        <!-- 07 · verify -->
+        <rect x="388" y="304" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#355b7a" stroke-width="1.3"/>
+        <circle cx="418" cy="334" r="15" fill="#0b1c2e" stroke="#79cbf4" stroke-width="1.3"/><text x="418" y="338.5" text-anchor="middle" class="ol-no" style="fill:#a8dcfa">07</text>
+        <text x="442" y="338.5" class="ol-k" style="fill:#79cbf4">RE-OBSERVE + VERIFY</text>
+        <text x="408" y="380" class="ol-title">Independent proof</text>
+        <text x="408" y="406" class="ol-line">fresh tree · buffer read-back</text>
+        <text x="408" y="424" class="ol-line">file bytes + sha256</text>
+        <text x="408" y="442" class="ol-line">pixel oracle · MAE 2.332</text>
+
+        <!-- 08 · evidence -->
+        <rect x="38" y="304" width="310" height="156" rx="15" fill="url(#howCard)" stroke="#2f6b61" stroke-width="1.3"/>
+        <circle cx="68" cy="334" r="15" fill="#0b1c2e" stroke="#64e3bb" stroke-width="1.3"/><text x="68" y="338.5" text-anchor="middle" class="ol-no" style="fill:#a9f4e0">08</text>
+        <text x="92" y="338.5" class="ol-k" style="fill:#64e3bb">EVIDENCE</text>
+        <text x="58" y="380" class="ol-title">Trace + proof</text>
+        <text x="58" y="406" class="ol-line">trace.json · snapshots · frames</text>
+        <text x="58" y="424" class="ol-line">this control room + poster</text>
+        <text x="58" y="442" class="ol-line">returned to the agent</text>
+
+        <!-- connectors -->
+        <path class="ol-wire" d="M352 122H378" stroke="#64e3bb" marker-end="url(#howArrMint)"/>
+        <path class="ol-wire" d="M702 122H728" stroke="#64e3bb" marker-end="url(#howArrMint)"/>
+        <path class="ol-wire" d="M1052 122H1078" stroke="#64e3bb" marker-end="url(#howArrMint)"/>
+        <path class="ol-wire" d="M1243 204V295" stroke="#ffbc74" marker-end="url(#howArrAmber)"/>
+        <text x="1256" y="254" class="ol-label" style="fill:#ffcf9a">policy clears → act</text>
+        <path class="ol-wire" d="M1084 382H1057" stroke="#79cbf4" marker-end="url(#howArrSky)"/>
+        <path class="ol-wire" d="M734 382H707" stroke="#79cbf4" marker-end="url(#howArrSky)"/>
+        <path class="ol-wire" d="M384 382H357" stroke="#79cbf4" marker-end="url(#howArrSky)"/>
+        <path class="ol-wire" d="M193 300V211" stroke="#79cbf4" marker-end="url(#howArrSky)"/>
+        <text x="206" y="254" class="ol-label" style="fill:#8ecde9">proof returns → agent</text>
+
+        <!-- snapshot-scoped ID rule -->
+        <rect x="38" y="482" width="1360" height="40" rx="11" fill="#0a1a2c" stroke="#2c4660"/>
+        <text x="718" y="507" text-anchor="middle" class="ol-note">SNAPSHOT-SCOPED IDs — a fresh snapshot mints new IDs  ·  stale / unknown target → refused  ·  ui_act before any snapshot → no_snapshot</text>
+      </svg>
+    </div>
+
+    <div class="how-modes">
+      <article class="how-mode a">
+        <div class="hm-h"><span class="hm-tag">MODE A</span><span>AGENT-DRIVEN LOOP</span><span class="hm-live">● LIVE TOOLS</span></div>
+        <h3><code>ui_snapshot</code> → <code>ui_act</code> → fresh <code>ui_snapshot</code></h3>
+        <p><b>IDs are snapshot-scoped.</b> Each tree returns roles, names, states, hitboxes and IDs valid only for that snapshot — the next snapshot mints new ones. Stale or unknown targets are refused; <code>ui_act</code> before any snapshot → <code>no_snapshot</code>. <b>Semantic first</b> (focus · set_text · invoke); fallback only where policy explicitly allows it — and the trace labels it.</p>
+      </article>
+      <article class="how-mode b">
+        <div class="hm-h"><span class="hm-tag">MODE B</span><span>FIXED SAFE DEMOS</span><span class="hm-live">● REPEATABLE</span></div>
+        <h3><code>ui_demo_mousepad(backend="x11" | "wayland-sway")</code></h3>
+        <p><b>One call, one scripted proof.</b> The demo launches its own private Xvfb or headless Sway, drives the real Mousepad through the same policy + verifier, and returns real frames + read-back. Nothing opens on the visible WSLg desktop. <b>The two lanes below are these runs</b> — <code>ui_demo_gimp</code> is the same pattern on GIMP 2.10.36.</p>
+      </article>
+    </div>
+
+    <div class="how-map">
+      <div class="how-map-head"><span>THIS TRACE ON THE LOOP</span><span class="hms">real Mousepad 0.6.1 · same policy + verifier as the loop above · <b>12/12 steps ok · 0 warnings</b></span><span class="hmhint">mint = AT-SPI semantic · amber = explicit fallback · sky = observe / verify</span></div>
+      <div class="how-route x11">
+        <div class="hr-head"><b>LANE 01</b><span>X11 / private Xvfb</span><em>7 steps · Σ 7.01 s · 3 AX semantic + 4 explicit fallback</em><strong class="pass">PASS · 786 == 788</strong></div>
+        <div class="hr-chain">
+          <div class="hrn sky"><span class="hrn-k">OBSERVE</span><b>real AT-SPI tree</b><span class="hrn-d">284 nodes · buffer n0281 · File n0005 · Save n0014</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn mint"><span class="hrn-k">ACT · AX 01–02</span><b>focus → set_text</b><span class="hrn-d">focus n0281 · EditableText 297 → 737 chars · title *</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn amber"><span class="hrn-k">ACT · FALLBACK 03–05</span><b>xdotool keys + type</b><span class="hrn-d">End · Return ×2 · 47-char signature → 739 → 786 chars</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn amber"><span class="hrn-k">ACT · PIXEL 06</span><b>hitbox click File</b><span class="hrn-d">screen (159,102) → window (19,12) · inside n0005 39×25 → menu opens</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn mint"><span class="hrn-k">ACT · AX 07</span><b>invoke Save n0014</b><span class="hrn-d">open-menu snapshot · menu closes · title clean · disk 297 → 788 B</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn sky"><span class="hrn-k">RE-OBSERVE + VERIFY</span><b>buffer == disk</b><span class="hrn-d">786 chars == 788 bytes == expected · sha256 e6dbb80c… · 7/7 ok</span></div>
+        </div>
+      </div>
+      <div class="how-route wl">
+        <div class="hr-head"><b>LANE 02</b><span>Wayland / headless Sway</span><em>5 steps · Σ 8.07 s · 4 AX semantic + 1 wtype fallback · 0 pointer events</em><strong class="pass">PASS · 731 == 733</strong></div>
+        <div class="hr-chain">
+          <div class="hrn sky"><span class="hrn-k">OBSERVE</span><b>real AT-SPI tree</b><span class="hrn-d">284 nodes · buffer n0281 · File n0005 · Save n0014</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn mint"><span class="hrn-k">ACT · AX 01–02</span><b>clear → focus</b><span class="hrn-d">EditableText 297 → 0 chars · focus n0281 (focus_confirmed false)</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn amber"><span class="hrn-k">ACT · FALLBACK 03</span><b>wtype typing</b><span class="hrn-d">731 chars in 4.73 s → buffer 0 → 731 · 21 lines</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn mint"><span class="hrn-k">ACT · AX 04</span><b>invoke File n0005</b><span class="hrn-d">20 menu/menu-item nodes shown · real dropdown in frame 04</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn mint"><span class="hrn-k">ACT · AX 05</span><b>invoke Save n0014</b><span class="hrn-d">menu closes · title clean · disk 297 → 733 B</span></div>
+          <i class="hrar">→</i>
+          <div class="hrn sky"><span class="hrn-k">RE-OBSERVE + VERIFY</span><b>buffer == disk</b><span class="hrn-d">731 chars == 733 bytes == expected · sha256 0ed87adc… · 0 pointer events</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-why">
+      <div class="hw"><div class="hw-k">WHY ISOLATED DISPLAYS</div><span class="hw-t">One private display per lane</span><p>X11 ran on its own <b>Xvfb over loopback</b>; Wayland on a <b>private headless Sway</b>. No visible WSLg window, no focus theft, no user input touched. Deterministic origins make the hitbox maths — screen minus origin — checkable.</p></div>
+      <div class="hw"><div class="hw-k">WHY VERIFY INDEPENDENTLY</div><span class="hw-t">The app and the disk testify</span><p>A successful call is not evidence. After every step the runtime re-reads the <b>AT-SPI buffer, title and tree</b>, then reads <b>MISSION_CONTROL.md</b> from disk and compares bytes + sha256 with the expected file. Pixels can be identical while the buffer changes — so <b>read-back wins</b>.</p></div>
+      <div class="hw"><div class="hw-k">WHY FAIL CLOSED</div><span class="hw-t">Default deny, then explicit fallback</span><p>Allowlist <code>mousepad, gimp</code>; pixel fallback <b>off</b> by default. X11's click and keys are explicit, trace-labelled fallbacks; Wayland used zero pointer events. Stale targets are refused; <code>ui_act</code> before any snapshot → <code>no_snapshot</code>.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= LANE 01 · X11 ================= -->
+  <section class="lane lane-x11" id="lane-x11">
+    <div class="lane-head">
+      <div class="lane-id"><div class="lbl">LANE</div><div class="num">01</div><div class="of">OF 02</div></div>
+      <div class="lane-main">
+        <div class="kicker"><span class="kdot"></span> PRIVATE X11 · REAL APP · <span class="dim">INSTALLED MOUSEPAD 0.6.1</span></div>
+        <h2>Mousepad <span class="thin">on Xvfb</span> <span class="sub">atspi+x11</span></h2>
+        <div class="goal"><b>GOAL</b>Replace the real Mousepad draft, append a signed line with xdotool, then open File with a click and Save.</div>
+      </div>
+      <div class="lane-meta"><span class="chip hot">REAL APP · MOUSEPAD 0.6.1</span><span class="chip">private Xvfb · loopback TCP</span><span class="chip">xwd per-window</span><span class="chip">900×620</span><span class="chip">origin (140, 90)</span><span class="chip">7 steps</span><span class="chip">Σ 7.01 s</span><span class="chip">0 warnings</span></div>
+    </div>
+
+    <div class="evidence">
+      <div class="col-l">
+        <div class="cap-head"><span class="real">REAL CAPTURE</span><span class="cap-file">05-05-type-signature.png</span><span class="cap-what">· ACTION MOMENT + vector overlay</span><span class="cap-tech">xwd per-window · 900×620</span></div>
+<div class="frame">
+  <img src="real/raw/mousepad-x11/frames/05-05-type-signature.png" width="900" height="620" alt="Real Mousepad 0.6.1 frame illustrating the key control step, with vector hitbox and pointer overlays derived from AT-SPI bounds and trace action coordinates.">
+  <div class="ov"><div class="tgt amber" style="left:0.000%;top:0.000%;width:4.333%;height:4.032%"></div>
+<div class="reticle" style="left:2.111%;top:1.935%"><i></i></div>
+<div class="callout" style="left:8.2%;top:73.2%;">
+  <div class="co-h"><span class="cd"></span> POINTER TARGET · T2 · FILE MENU <span class="co-step">STEP 06</span></div>
+  <div class="co-code">screen (159, 102) − origin (140, 90) = window (19, 12)</div>
+  <div class="co-line">inside hitbox <b>n0005</b> · role “menu” · window (0, 0) <b>39×25</b> — one real xdotool click</div>
+  <div class="co-line dim">T3 · Save n0014 at window (0, 152) 304×25 comes from the open-menu snapshot; the File popup is a separate window, not in this xwd frame.</div>
+</div></div>
+</div>
+<div class="cap-note"><b>05-05-type-signature.png</b> also serves as step 06’s frame_after. The reticle is the real xdotool click point, computed from trace step 06 (screen 159, 102) and the xwd origin (140, 90). Hitbox: File’s AT-SPI Component bounds.</div>
+        <div class="legend">
+  <div class="lg-h">HITBOX MAP <span>real AT-SPI Component bounds · screen coords minus origin (140, 90) = window-local</span></div>
+  <div class="lg-rows"><div class="lg-row"><span class="lg-tag sky">T1</span><span class="lg-name">text buffer</span><span class="lg-d"><b>n0281</b> · role “text” · screen (141, 118) 898×589 → window (1, 28) 898×589 · AT-SPI focus + EditableText, steps 01–05</span></div>
+<div class="lg-row"><span class="lg-tag amber">T2</span><span class="lg-name">File menu</span><span class="lg-d"><b>n0005</b> · role “menu” · screen (140, 90) 39×25 → window (0, 0) 39×25 · step-06 pixel click at screen (159, 102)</span></div>
+<div class="lg-row"><span class="lg-tag">T3</span><span class="lg-name">Save item</span><span class="lg-d"><b>n0014</b> · role “menu item” · window (0, 152) 304×25 · AT-SPI invoke at step 07 · from the open-menu snapshot; popup not in the xwd frame</span></div></div>
+  <div class="lg-foot"><b>Also exposed in the initial snapshot:</b> 5 more menu hitboxes — Edit (39,0) 41×25 · Search (80,0) 60×25 · View (140,0) 48×25 · Document (188,0) 83×25 · Help (271,0) 46×25 (window-local) · not acted on.</div>
+</div>
+        <div class="rcv">
+  <div class="rcv-h"><span class="rled"></span> WHAT MOUSEPAD ACTUALLY RECEIVED <span class="rcv-src">read-back after step 07 · app signal state + AT-SPI buffer + disk</span></div>
+  <div class="rcv-ok"><span>buffer == disk == expected</span><span class="sep">/</span><span>buffer_matches_disk true → false → true</span><span class="sep">/</span><span>786 chars · 788 bytes</span></div>
+  <div class="rcv-grid">
+    <div class="rtile">
+      <div class="rt-k"><span>WINDOW TITLE</span><span class="rt-flag">title_modified</span></div>
+      <div class="rt-big"><span class="amb">*</span><span class="txt">modified</span><span class="arrow">→</span><span class="mnt">clean</span></div>
+      <div class="rt-s">AT-SPI window_title: <b>MISSION_CONTROL.md - Mousepad</b> · title bar not in the frame<br>title_modified <b>false → true → false</b> — asterisk appears on edit, clears when Save writes</div>
+    </div>
+    <div class="rtile">
+      <div class="rt-k"><span>TEXT BUFFER</span><span class="rt-flag">AT-SPI EditableText</span></div>
+      <div class="rt-big"><span>297</span><span class="arrow">→</span><span>737</span><span class="arrow">→</span><span>739</span><span class="arrow">→</span><span>786</span><span class="rt-u">chars</span></div>
+      <div class="rt-s">lines <b>10 → 21 → 22 → 23</b> · buffer_matches_expected <span class="ok">true</span><br>read back from the app’s text buffer after every step</div>
+    </div>
+    <div class="rtile">
+      <div class="rt-k"><span>FILE ON DISK</span><span class="rt-flag">MISSION_CONTROL.md</span></div>
+      <div class="rt-big"><span>297</span><span class="arrow">→</span><span>788</span><span class="rt-u">bytes</span></div>
+      <div class="rt-s">written at Save (step 07) · final_disk_matches_expected <span class="ok">true</span><br>sha256 <b>e6dbb80c…</b> == expected-final.md</div>
+    </div>
+    <div class="rtile">
+      <div class="rt-k"><span>FILE MENU</span><span class="rt-flag">20 nodes while open</span></div>
+      <div class="rt-big"><span class="mnt">open</span><span class="arrow">→</span><span class="txt">Save</span><span class="arrow">→</span><span class="mnt">closed</span></div>
+      <div class="rt-s">step 06 pixel click opens File · <b>20 menu/menu-item nodes</b> showing while open · File selected<br>step 07 invokes Save n0014 via AT-SPI · menu closes, title star clears</div>
+    </div>
+  </div>
+  <div class="rcv-tail">
+    <div class="tail-h">FINAL BUFFER — closing lines <span>real read-back · byte-identical on disk</span></div>
+    <pre><span class="dim">WHAT THE APP RECEIVED</span>
+  * GTK text buffer changed; the title gained an asterisk.
+  * File &gt; Save wrote MISSION_CONTROL.md to disk.
+  * The disk copy now matches the buffer on screen.
+
+Review path: Undo is still available in the Edit menu.
+
+Signed: hybrid-ui-agent — X11 keyboard fallback</pre>
+  </div>
+</div>
+      </div>
+      <div class="col-r">
+        <div class="cap-head"><span class="real">REAL CAPTURE</span><span class="cap-file">00-initial.png</span><span class="cap-what">· BEFORE</span><span class="cap-tech">xwd per-window · 900×620</span></div>
+<div class="frame">
+  <img src="real/raw/mousepad-x11/frames/00-initial.png" width="900" height="620" alt="Real Mousepad 0.6.1 initial frame with the 297-character draft; vector overlay outlines the real AT-SPI text-buffer and menu-bar hitboxes.">
+  <div class="ov"><div class="tgt buf" style="left:0.111%;top:4.516%;width:99.778%;height:95.000%"></div><div class="ovtag buf" style="right:10px;top:6.290%">T1 · text buffer n0281 · 898×589</div><div class="tgt" style="left:0.000%;top:0.000%;width:4.333%;height:4.032%"></div><div class="tgt ghost" style="left:4.333%;top:0.000%;width:4.556%;height:4.032%"></div><div class="tgt ghost" style="left:8.889%;top:0.000%;width:6.667%;height:4.032%"></div><div class="tgt ghost" style="left:15.556%;top:0.000%;width:5.333%;height:4.032%"></div><div class="tgt ghost" style="left:20.889%;top:0.000%;width:9.222%;height:4.032%"></div><div class="tgt ghost" style="left:30.111%;top:0.000%;width:5.111%;height:4.032%"></div><div class="ovtag" style="left:37.222%;top:0.484%">T2 · File n0005 · 6 menu hitboxes</div></div>
+</div>
+<div class="cap-note">The real draft: <b>297 chars, 10 lines, clean title</b>. Hitboxes are the real AT-SPI Component bounds from the initial snapshot <b>snap-318b1fe68219</b>, drawn on the real capture. Five more menu hitboxes (Edit / Search / View / Document / Help) are observed but not acted on.</div>
+        <div class="cap-head"><span class="real">REAL CAPTURE</span><span class="cap-file">07-07-invoke-save.png</span><span class="cap-what">· AFTER</span><span class="cap-tech">xwd per-window · 900×620</span></div>
+<div class="frame">
+  <img src="real/raw/mousepad-x11/frames/07-07-invoke-save.png" width="900" height="620" alt="Real Mousepad 0.6.1 frame after Save: final document saved to disk, title modified star cleared.">
+</div>
+<div class="cap-note">The last frame: <b>buffer 786 chars == disk 788 bytes == expected</b>; title star cleared, File menu closed. Real capture, <b>no overlay</b>.</div>
+      </div>
+    </div>
+
+    <div class="tape-head">
+      <span class="tape-title">ACTION TAPE · X11</span>
+      <span class="tleg"><span class="sw"></span> AT-SPI semantic</span>
+      <span class="tleg"><span class="sw fb"></span> pixel / keyboard fallback</span>
+      <span class="tape-hint">step order → · durations are the agent’s measured wall time</span>
+    </div>
+    <div class="tape x11"><div class="step sem">
+  <div class="s-top"><span class="s-no">01</span><span class="s-badge">AX SEMANTIC</span><span class="s-ms">832 ms</span></div>
+  <div class="s-act">focus <span class="q">the text buffer</span></div>
+  <div class="s-sub">AT-SPI Component focus · n0281</div>
+  <div class="s-delta neutral"><span class="dl">AT-SPI</span>focus_confirmed=true · app state unchanged</div>
+</div>
+<div class="step sem">
+  <div class="s-top"><span class="s-no">02</span><span class="s-badge">AX SEMANTIC</span><span class="s-ms">858 ms</span></div>
+  <div class="s-act">set <span class="q">the document</span></div>
+  <div class="s-sub">AT-SPI EditableText · n0281 · 737 chars</div>
+  <div class="s-delta"><span class="dl">APP Δ</span>buffer 297 → 737 · title <b>*</b> modified</div>
+</div>
+<div class="step fb">
+  <div class="s-top"><span class="s-no">03</span><span class="s-badge">KEY FALLBACK</span><span class="s-ms">966 ms</span></div>
+  <div class="s-act">key <span class="q">End</span></div>
+  <div class="s-sub">xdotool key · caret to end of buffer</div>
+  <div class="s-delta neutral"><span class="dl">KEY</span>no app-state delta · caret moved</div>
+</div>
+<div class="step fb">
+  <div class="s-top"><span class="s-no">04</span><span class="s-badge">KEY FALLBACK</span><span class="s-ms">991 ms</span></div>
+  <div class="s-act">key <span class="q">Return Return</span></div>
+  <div class="s-sub">xdotool key · inserts two blank lines</div>
+  <div class="s-delta"><span class="dl">APP Δ</span>buffer 737 → 739 · lines 21 → 22</div>
+</div>
+<div class="step fb">
+  <div class="s-top"><span class="s-no">05</span><span class="s-badge">TYPE FALLBACK</span><span class="s-ms">1,214 ms</span></div>
+  <div class="s-act">type <span class="q">the signature</span></div>
+  <div class="s-sub">xdotool type · 47 chars · em dash included</div>
+  <div class="s-delta"><span class="dl">APP Δ</span>buffer 739 → 786 · lines 22 → 23</div>
+</div>
+<div class="step fb">
+  <div class="s-top"><span class="s-no">06</span><span class="s-badge">PIXEL FALLBACK</span><span class="s-ms">1,221 ms</span></div>
+  <div class="s-act">click <span class="q">File</span></div>
+  <div class="s-sub">xdotool click · screen (159, 102) → window (19, 12)</div>
+  <div class="s-delta"><span class="dl">AT-SPI</span>File selected · 20 menu/menu-item nodes shown</div>
+</div>
+<div class="step sem">
+  <div class="s-top"><span class="s-no">07</span><span class="s-badge">AX SEMANTIC</span><span class="s-ms">930 ms</span></div>
+  <div class="s-act">invoke <span class="q">Save</span></div>
+  <div class="s-sub">AT-SPI action “click” · n0014 · menu item</div>
+  <div class="s-delta"><span class="dl">APP Δ</span>title <b>*</b> cleared · disk 297 → 788 bytes</div>
+</div></div>
+    <div class="notes"><div class="note"><b>POINTER → HITBOX</b>Step 06’s real <strong>xdotool click</strong> lands at window (19, 12) after subtracting origin (140, 90) from screen (159, 102) — inside File’s AT-SPI hitbox (0, 0) 39×25. It opened the menu: File gained <strong>focused + selected</strong> and 20 menu/menu-item nodes became showing.</div>
+<div class="note"><b>POPUP NOT IN xwd</b>The File dropdown is a separate popup window, so the per-window xwd capture for step 06 is the 05 frame (identical sha256). Save n0014’s hitbox — window (0, 152) 304×25 — comes from the open-menu AT-SPI snapshot; step 07 invokes it and the menu closes.</div>
+<div class="note"><b>PIXELS ≠ BUFFER</b>Frames 00/01 are byte-identical: AT-SPI focus was already on the buffer. Frames 03/04 are byte-identical too, yet two Returns took the buffer <strong>737 → 739 chars, 21 → 22 lines</strong> (proved by read-back). Step 03’s End moved only the caret.</div></div>
+  </section>
+
+  <!-- ================= LANE 02 · WAYLAND ================= -->
+  <section class="lane lane-wl" id="lane-wl">
+    <div class="lane-head">
+      <div class="lane-id"><div class="lbl">LANE</div><div class="num">02</div><div class="of">OF 02</div></div>
+      <div class="lane-main">
+        <div class="kicker"><span class="kdot"></span> PRIVATE WAYLAND · REAL APP · <span class="dim">INSTALLED MOUSEPAD 0.6.1</span></div>
+        <h2>Mousepad <span class="thin">on headless Sway</span> <span class="sub">atspi+wayland</span></h2>
+        <div class="goal"><b>GOAL</b>Clear the real Mousepad draft, type the whole document with wtype under Sway, then invoke File &gt; Save.</div>
+      </div>
+      <div class="lane-meta"><span class="chip hot">REAL APP · MOUSEPAD 0.6.1</span><span class="chip">private headless Sway</span><span class="chip">grim</span><span class="chip">1280×720</span><span class="chip">origin none · window-local</span><span class="chip">5 steps</span><span class="chip">Σ 8.07 s</span><span class="chip">0 warnings</span></div>
+    </div>
+
+    <div class="evidence">
+      <div class="col-l">
+        <div class="cap-head"><span class="real">REAL CAPTURE</span><span class="cap-file">04-04-invoke-file-menu.png</span><span class="cap-what">· ACTION MOMENT + vector overlay</span><span class="cap-tech">grim · 1280×720</span></div>
+<div class="frame">
+  <img src="real/raw/mousepad-wayland-sway/frames/04-04-invoke-file-menu.png" width="1280" height="720" alt="Real Mousepad 0.6.1 frame illustrating the key control step, with vector hitbox and pointer overlays derived from AT-SPI bounds and trace action coordinates.">
+  <div class="ov"><div class="tgt" style="left:0.000%;top:0.000%;width:3.125%;height:3.611%"></div>
+<div class="tgt strong" style="left:0.469%;top:22.639%;width:26.172%;height:3.611%"></div>
+<div class="ovtag" style="left:28.6%;top:0.9%">T2 · File n0005 · invoked at step 04</div>
+<div class="ovtag" style="left:28.6%;top:22.6%">T3 · Save n0014 · invoked at step 05</div>
+<div class="callout sky" style="left:3.6%;top:72.2%;">
+  <div class="co-h"><span class="cd"></span> AT-SPI MENU ROUTE · STEPS 04–05 <span class="co-step">0 POINTER EVENTS</span></div>
+  <div class="co-code">invoke File n0005 → 20 menu/menu-item nodes showing → invoke Save n0014</div>
+  <div class="co-line">File · role “menu” · window (0, 0) <b>40×26</b> · AT-SPI invoke opened the real dropdown in this grim frame (File selected)</div>
+  <div class="co-line">Save · role “menu item” · window (6, 163) <b>335×26</b> · AT-SPI invoke at step 05 → menu closes, title star clears</div>
+</div></div>
+</div>
+<div class="cap-note"><b>04-04-invoke-file-menu.png</b> is a real grim capture of the open File dropdown after AT-SPI invoked File. The two boxes are the real AT-SPI bounds for File and Save from the open-menu snapshot — no pointer was used on this lane.</div>
+        <div class="legend">
+  <div class="lg-h">HITBOX MAP <span>real AT-SPI Component bounds · window-local (origin null) · projected onto the real grim frames</span></div>
+  <div class="lg-rows"><div class="lg-row"><span class="lg-tag sky">T1</span><span class="lg-name">text buffer</span><span class="lg-d"><b>n0281</b> · role “text” · window (1, 29) 1276×686 · AT-SPI EditableText + focus; wtype types into it (steps 01–03)</span></div>
+<div class="lg-row"><span class="lg-tag">T2</span><span class="lg-name">File menu</span><span class="lg-d"><b>n0005</b> · role “menu” · window (0, 0) 40×26 · AT-SPI invoke at step 04 — real File dropdown opens in the 04 frame</span></div>
+<div class="lg-row"><span class="lg-tag">T3</span><span class="lg-name">Save item</span><span class="lg-d"><b>n0014</b> · role “menu item” · window (6, 163) 335×26 · AT-SPI invoke at step 05 — Save row visible in the 04 frame</span></div></div>
+  <div class="lg-foot"><b>Also exposed in the initial snapshot:</b> 5 more menu hitboxes — Edit (40,0) 44×26 · Search (84,0) 66×26 · View (150,0) 51×26 · Document (201,0) 91×26 · Help (292,0) 49×26 (window-local) · not acted on.</div>
+</div>
+        <div class="rcv">
+  <div class="rcv-h"><span class="rled"></span> WHAT MOUSEPAD ACTUALLY RECEIVED <span class="rcv-src">read-back after step 05 · app signal state + AT-SPI buffer + disk</span></div>
+  <div class="rcv-ok"><span>buffer == disk == expected</span><span class="sep">/</span><span>buffer_matches_disk true → false → true</span><span class="sep">/</span><span>731 chars · 733 bytes</span></div>
+  <div class="rcv-grid">
+    <div class="rtile">
+      <div class="rt-k"><span>WINDOW TITLE</span><span class="rt-flag">title_modified</span></div>
+      <div class="rt-big"><span class="amb">*</span><span class="txt">modified</span><span class="arrow">→</span><span class="mnt">clean</span></div>
+      <div class="rt-s">AT-SPI window_title: <b>MISSION_CONTROL.md - Mousepad</b> · title bar not in the frame<br>title_modified <b>false → true → false</b> — asterisk appears on edit, clears when Save writes</div>
+    </div>
+    <div class="rtile">
+      <div class="rt-k"><span>TEXT BUFFER</span><span class="rt-flag">AT-SPI EditableText</span></div>
+      <div class="rt-big"><span>297</span><span class="arrow">→</span><span>0</span><span class="arrow">→</span><span>731</span><span class="rt-u">chars</span></div>
+      <div class="rt-s">lines <b>10 → 0 → 21</b> · buffer_matches_expected <span class="ok">true</span><br>read back from the app’s text buffer after every step</div>
+    </div>
+    <div class="rtile">
+      <div class="rt-k"><span>FILE ON DISK</span><span class="rt-flag">MISSION_CONTROL.md</span></div>
+      <div class="rt-big"><span>297</span><span class="arrow">→</span><span>733</span><span class="rt-u">bytes</span></div>
+      <div class="rt-s">written at Save (step 05) · final_disk_matches_expected <span class="ok">true</span><br>sha256 <b>0ed87adc…</b> == expected-final.md</div>
+    </div>
+    <div class="rtile">
+      <div class="rt-k"><span>FILE MENU</span><span class="rt-flag">20 nodes while open</span></div>
+      <div class="rt-big"><span class="mnt">open</span><span class="arrow">→</span><span class="txt">Save</span><span class="arrow">→</span><span class="mnt">closed</span></div>
+      <div class="rt-s">step 04 AT-SPI invoke opens File · <b>20 menu/menu-item nodes</b> showing while open · real dropdown in frame 04<br>step 05 invokes Save n0014 via AT-SPI · menu closes, title star clears</div>
+    </div>
+  </div>
+  <div class="rcv-tail">
+    <div class="tail-h">FINAL BUFFER — closing lines <span>real read-back · byte-identical on disk</span></div>
+    <pre><span class="dim">WHAT THE APP RECEIVED</span>
+  * Native Wayland keyboard events -&gt; GTK text buffer.
+  * File &gt; Save wrote MISSION_CONTROL.md to disk.
+  * The disk copy now matches the buffer on screen.
+
+Signed: hybrid-ui-agent — Wayland keyboard fallback
+</pre>
+  </div>
+</div>
+      </div>
+      <div class="col-r">
+        <div class="cap-head"><span class="real">REAL CAPTURE</span><span class="cap-file">00-initial.png</span><span class="cap-what">· BEFORE</span><span class="cap-tech">grim · 1280×720</span></div>
+<div class="frame">
+  <img src="real/raw/mousepad-wayland-sway/frames/00-initial.png" width="1280" height="720" alt="Real Mousepad 0.6.1 initial frame with the 297-character draft; vector overlay outlines the real AT-SPI text-buffer and menu-bar hitboxes.">
+  <div class="ov"><div class="tgt buf" style="left:0.078%;top:4.028%;width:99.688%;height:95.278%"></div><div class="ovtag buf" style="right:10px;top:5.556%">T1 · text buffer n0281 · 1276×686</div><div class="tgt" style="left:0.000%;top:0.000%;width:3.125%;height:3.611%"></div><div class="tgt ghost" style="left:3.125%;top:0.000%;width:3.438%;height:3.611%"></div><div class="tgt ghost" style="left:6.562%;top:0.000%;width:5.156%;height:3.611%"></div><div class="tgt ghost" style="left:11.719%;top:0.000%;width:3.984%;height:3.611%"></div><div class="tgt ghost" style="left:15.703%;top:0.000%;width:7.109%;height:3.611%"></div><div class="tgt ghost" style="left:22.812%;top:0.000%;width:3.828%;height:3.611%"></div><div class="ovtag" style="left:28.047%;top:0.417%">T2 · File n0005 · 6 menu hitboxes</div></div>
+</div>
+<div class="cap-note">The real draft: <b>297 chars, 10 lines, clean title</b>. Hitboxes are the real AT-SPI Component bounds from the initial snapshot <b>snap-6c25596f5dde</b> — window-local, origin null — drawn on the real grim capture.</div>
+        <div class="cap-head"><span class="real">REAL CAPTURE</span><span class="cap-file">05-05-invoke-save.png</span><span class="cap-what">· AFTER</span><span class="cap-tech">grim · 1280×720</span></div>
+<div class="frame">
+  <img src="real/raw/mousepad-wayland-sway/frames/05-05-invoke-save.png" width="1280" height="720" alt="Real Mousepad 0.6.1 frame after Save: final document saved to disk, title modified star cleared.">
+</div>
+<div class="cap-note">The last frame: <b>buffer 731 chars == disk 733 bytes == expected</b>; title star cleared, File menu closed. Real capture, <b>no overlay</b>.</div>
+      </div>
+    </div>
+
+    <div class="tape-head">
+      <span class="tape-title">ACTION TAPE · WAYLAND</span>
+      <span class="tleg"><span class="sw"></span> AT-SPI semantic</span>
+      <span class="tleg"><span class="sw fb"></span> pixel / keyboard fallback</span>
+      <span class="tape-hint">step order → · 0 pointer events on this lane</span>
+    </div>
+    <div class="tape wl"><div class="step sem">
+  <div class="s-top"><span class="s-no">01</span><span class="s-badge">AX SEMANTIC</span><span class="s-ms">823 ms</span></div>
+  <div class="s-act">clear <span class="q">the buffer</span></div>
+  <div class="s-sub">AT-SPI EditableText · n0281 · 0 chars</div>
+  <div class="s-delta"><span class="dl">APP Δ</span>buffer 297 → 0 · title <b>*</b> modified</div>
+</div>
+<div class="step sem">
+  <div class="s-top"><span class="s-no">02</span><span class="s-badge">AX SEMANTIC</span><span class="s-ms">816 ms</span></div>
+  <div class="s-act">focus <span class="q">the text buffer</span></div>
+  <div class="s-sub">AT-SPI Component focus · n0281</div>
+  <div class="s-delta neutral"><span class="dl">AT-SPI</span>focus_confirmed=false · app state unchanged</div>
+</div>
+<div class="step fb">
+  <div class="s-top"><span class="s-no">03</span><span class="s-badge">TYPE FALLBACK</span><span class="s-ms">4,730 ms</span></div>
+  <div class="s-act">type <span class="q">the whole document</span></div>
+  <div class="s-sub">wtype · 731 chars · 4.73 s</div>
+  <div class="s-delta"><span class="dl">APP Δ</span>buffer 0 → 731 · lines 0 → 21</div>
+</div>
+<div class="step sem">
+  <div class="s-top"><span class="s-no">04</span><span class="s-badge">AX SEMANTIC</span><span class="s-ms">864 ms</span></div>
+  <div class="s-act">invoke <span class="q">File</span></div>
+  <div class="s-sub">AT-SPI action “click” · n0005 · menu</div>
+  <div class="s-delta"><span class="dl">AT-SPI</span>File selected · 20 nodes shown · dropdown in frame 04</div>
+</div>
+<div class="step sem">
+  <div class="s-top"><span class="s-no">05</span><span class="s-badge">AX SEMANTIC</span><span class="s-ms">841 ms</span></div>
+  <div class="s-act">invoke <span class="q">Save</span></div>
+  <div class="s-sub">AT-SPI action “click” · n0014 · menu item</div>
+  <div class="s-delta"><span class="dl">APP Δ</span>title <b>*</b> cleared · disk 297 → 733 bytes</div>
+</div></div>
+    <div class="notes"><div class="note"><b>WHOLE DOCUMENT BY KEYBOARD</b>Step 03’s <strong>wtype</strong> sent 731 chars in 4.73 s — the entire document. EditableText had cleared the buffer to 0 chars (step 01). AT-SPI did not report focus after step 02 (<strong>focus_confirmed=false</strong>), yet the buffer read-back proves the keys landed: 0 → 731 chars, 21 lines.</div>
+<div class="note"><b>REAL MENU, ZERO POINTER</b>Step 04’s AT-SPI invoke opened File — the real dropdown is in the 04 grim frame: File selected, 20 menu/menu-item nodes showing, Save at window-local (6, 163) 335×26. Step 05 invoked Save via AT-SPI: menu closed, title star cleared, disk <strong>297 → 733 bytes</strong>. No pointer events in this lane.</div>
+<div class="note"><b>BYTE-IDENTICAL FRAMES</b>Frames 01/02 are byte-identical because the cleared buffer is empty and AT-SPI reported no focus change. The read-back, not the pixels, carries that step: buffer 0 chars before, 731 after wtype. Final sha256 <strong>0ed87adc…</strong> equals expected-final.md.</div></div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="foot-head">
+      <div class="foot-title">REAL APP. REAL BUFFER. <span class="acc">REAL FILE.</span></div>
+      <div class="foot-disc"><b>What is real here:</b> every screenshot is an untouched capture from the Mousepad runs — per-window <b>xwd</b> on X11, <b>grim</b> on Wayland. Hitbox boxes, pointer reticles, callout chips and labels are vector overlays computed from <b>trace.json</b> + <b>snapshots.json</b>. Decorative grid, glows and radar art contain no app pixels; no app UI was redrawn, mocked or illustrated.</div>
+    </div>
+
+    <div class="methods">
+      <div class="mcard"><div class="mnum">01</div><h3><span class="mdot"></span>OBSERVE</h3><p>AT-SPI2 snapshots of the installed <b>Mousepad 0.6.1</b>: <b>284 nodes</b> per snapshot, <b>14 snapshots</b> across both runs (8 + 6). Each target records role, name, states, actions and its real <b>Component bounds</b> — the source of every hitbox drawn on this page.</p></div>
+      <div class="mcard"><div class="mnum">02</div><h3><span class="mdot"></span>ACT</h3><p>Semantic first: AT-SPI <b>focus</b>, <b>EditableText</b> and <b>menu invoke</b>. Fallback only where the trace labels it: <b>xdotool</b> key / type / pixel click on X11, <b>wtype</b> virtual-keyboard typing on Wayland. The Wayland lane used <b>zero pointer events</b>.</p></div>
+      <div class="mcard"><div class="mnum">03</div><h3><span class="mdot"></span>VERIFY</h3><p>After every step: re-read the AT-SPI tree, the text buffer, the title’s modified star and the app’s disk counters; then compare the final file <b>byte-for-byte</b> with <b>expected-final.md</b>. <b>12/12 steps ok</b>, <b>0 trace warnings</b>, <b>2/2</b> final disk sha256 == expected.</p></div>
+    </div>
+
+    <div class="prov">
+      <div class="pv"><b>source</b><span class="c">raw/manifest.json · generated <span class="g">2026-12-23T23:17:39+02:00</span> · runs <span class="g">mousepad-x11</span> (Mousepad pid 8538) and <span class="g">mousepad-wayland-sway</span> (pid 8504) · frames: xwd per-window 900×620 (origin 140, 90) and grim 1280×720 (window-local, origin null).</span></div>
+      <div class="pv"><b>sha256</b><span class="c">X11 final-on-disk.md = expected-final.md = <span class="g">e6dbb80c…</span> (786 chars / 788 bytes) · Wayland final-on-disk.md = expected-final.md = <span class="g">0ed87adc…</span> (731 chars / 733 bytes) · both equal each run’s final buffer read-back.</span></div>
+      <div class="pv"><b>coordinates</b><span class="c">X11 <span class="w">atspi_x11_screen_coords</span>: overlay = AT-SPI screen bounds − origin (140, 90). Wayland <span class="w">atspi_wayland_window_relative_unverified</span>: overlay = bounds as captured (origin null). Popup menus are separate windows and are not part of per-window xwd frames.</span></div>
+      <div class="pv"><b>time</b><span class="c">Σ measured step durations: X11 7,012.3 ms · Wayland 8,073.8 ms · combined <span class="g">15.0861 s</span>; wtype’s 4,730.3 ms typing step is included. 13 captured PNGs (7 xwd + 6 grim) give 14 logical frames — X11 step 06 reuses the 05 file because its popup is not in the xwd capture.</span></div>
+      <div class="pv"><b>window_title</b><span class="c">X11 final: <span class="c">/tmp/hybrid-real-x11-8wu2ks5t/doc/MISSION_CONTROL.md - Mousepad</span> · Wayland final: <span class="c">/tmp/hybrid-real-sway-381dhvru/doc/MISSION_CONTROL.md - Mousepad</span> · title_modified false after Save on both runs.</span></div>
+      <div class="pv"><b>legend</b><span class="c">mint outline = real AT-SPI hitbox · amber reticle = the one real pixel click (X11 step 06) · sky dashed = text-buffer node · amber badge in the tape = pixel/keyboard fallback · all times are the agent’s measured durations, not estimates.</span></div>
+    </div>
+
+    <div class="foot-bot">
+      <span>META RESEARCH · HYBRID UI AGENT — CONTROL TRACE / REAL-APP EVIDENCE 03</span>
+      <span class="right">Isolated displays only · no visible WSLg window · user desktop untouched · built from real Mousepad 0.6.1 captures, not a mock-up.</span>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

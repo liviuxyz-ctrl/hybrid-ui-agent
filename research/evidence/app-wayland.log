@@ -1,0 +1,7 @@
+<repo>/research/probe_app.py:22: PyGIWarning: Gdk was imported without specifying a version first. Use gi.require_version('Gdk', '3.0') before import to ensure that the right version gets loaded.
+  from gi.repository import Gdk, GLib, Gtk  # noqa: E402
+EVENT {"event": "started", "pid": 2132, "backend": "wayland", "clicks": 0, "secondary_clicks": 0, "checkbox": false, "switch_on": false, "entry_text": "initial", "entry_get_text": "initial", "textview_text": "line one\nline two", "status_label": "clicks=0 secondary=0 checkbox=False switch=False entry='initial'"}
+READY {"pid": 2132, "title": "Hybrid Probe WAYLAND", "backend": "wayland", "allocated_w": 612, "allocated_h": 509, "x": 26, "y": 23, "scale": 1, "gdk_display": "wayland-0", "prgname": "hybrid-probe-wayland", "application_name": "Hybrid Probe"}
+EVENT {"event": "mapped-first", "pid": 2132, "backend": "wayland", "clicks": 0, "secondary_clicks": 0, "checkbox": false, "switch_on": false, "entry_text": "initial", "entry_get_text": "initial", "textview_text": "line one\nline two", "status_label": "clicks=0 secondary=0 checkbox=False switch=False entry='initial'"}
+
+** (hybrid-probe-wayland:2132): CRITICAL **: 22:34:36.080: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed

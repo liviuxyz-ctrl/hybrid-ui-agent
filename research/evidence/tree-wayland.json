@@ -1,0 +1,743 @@
+{
+ "queried_at": 1798058076.0624595,
+ "desktop_apps": [
+  {
+   "name": "hybrid-probe-x11",
+   "pid": 1429
+  },
+  {
+   "name": "hybrid-probe-wayland",
+   "pid": 2132
+  }
+ ],
+ "apps": [
+  {
+   "role": "application",
+   "name": "hybrid-probe-wayland",
+   "description": "",
+   "states": [],
+   "extents": {
+    "x": -1,
+    "y": -1,
+    "w": -1,
+    "h": -1
+   },
+   "interfaces": [
+    "Accessible",
+    "Collection"
+   ],
+   "children": [
+    {
+     "role": "frame",
+     "name": "Hybrid Probe WAYLAND",
+     "description": "",
+     "states": [
+      "active",
+      "enabled",
+      "resizable",
+      "sensitive",
+      "showing",
+      "visible"
+     ],
+     "extents": {
+      "x": 0,
+      "y": 0,
+      "w": 612,
+      "h": 509
+     },
+     "interfaces": [
+      "Accessible",
+      "Collection",
+      "Component"
+     ],
+     "children": [
+      {
+       "role": "panel",
+       "name": "",
+       "description": "",
+       "states": [
+        "enabled",
+        "sensitive",
+        "showing",
+        "visible"
+       ],
+       "extents": {
+        "x": 26,
+        "y": 23,
+        "w": 560,
+        "h": 37
+       },
+       "interfaces": [
+        "Accessible",
+        "Collection",
+        "Component"
+       ],
+       "children": [
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "horizontal",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 554,
+          "y": 27,
+          "w": 28,
+          "h": 28
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "separator",
+           "name": "",
+           "description": "",
+           "states": [
+            "enabled",
+            "sensitive",
+            "vertical"
+           ],
+           "extents": {
+            "x": -2147483648,
+            "y": -2147483648,
+            "w": 1,
+            "h": 1
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component"
+           ]
+          },
+          {
+           "role": "push button",
+           "name": "Close",
+           "description": "",
+           "states": [
+            "enabled",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 554,
+            "y": 27,
+            "w": 28,
+            "h": 28
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "Image"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "click",
+             "description": "Clicks the button"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "sensitive",
+          "showing",
+          "vertical",
+          "visible"
+         ],
+         "extents": {
+          "x": 197,
+          "y": 32,
+          "w": 217,
+          "h": 18
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "label",
+           "name": "Hybrid Probe WAYLAND",
+           "description": "",
+           "states": [
+            "enabled",
+            "multi-line",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 197,
+            "y": 32,
+            "w": 217,
+            "h": 18
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Hypertext",
+            "Text"
+           ],
+           "text": "Hybrid Probe WAYLAND",
+           "text_length": 20
+          },
+          {
+           "role": "label",
+           "name": "",
+           "description": "",
+           "states": [
+            "enabled",
+            "multi-line",
+            "sensitive"
+           ],
+           "extents": {
+            "x": -2147483648,
+            "y": -2147483648,
+            "w": 1,
+            "h": 1
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Hypertext",
+            "Text"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "role": "filler",
+       "name": "",
+       "description": "",
+       "states": [
+        "enabled",
+        "sensitive",
+        "showing",
+        "vertical",
+        "visible"
+       ],
+       "extents": {
+        "x": 40,
+        "y": 74,
+        "w": 532,
+        "h": 392
+       },
+       "interfaces": [
+        "Accessible",
+        "Collection",
+        "Component"
+       ],
+       "children": [
+        {
+         "role": "label",
+         "name": "Hybrid UI Probe — wayland",
+         "description": "",
+         "states": [
+          "enabled",
+          "multi-line",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 40,
+          "y": 74,
+          "w": 532,
+          "h": 18
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component",
+          "Hypertext",
+          "Text"
+         ],
+         "text": "Hybrid UI Probe — wayland",
+         "text_length": 25
+        },
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "horizontal",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 40,
+          "y": 102,
+          "w": 532,
+          "h": 34
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "label",
+           "name": "Probe _entry:",
+           "description": "",
+           "states": [
+            "enabled",
+            "multi-line",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 40,
+            "y": 102,
+            "w": 97,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Hypertext",
+            "Text"
+           ],
+           "text": "Probe _entry:",
+           "text_length": 13
+          },
+          {
+           "role": "text",
+           "name": "",
+           "description": "",
+           "states": [
+            "editable",
+            "enabled",
+            "focusable",
+            "focused",
+            "sensitive",
+            "showing",
+            "single-line",
+            "visible"
+           ],
+           "extents": {
+            "x": 145,
+            "y": 102,
+            "w": 427,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "EditableText",
+            "Text"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "activate",
+             "description": "Activates the entry"
+            }
+           ],
+           "text": "initial",
+           "text_length": 7
+          }
+         ]
+        },
+        {
+         "role": "scroll pane",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "focusable",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 40,
+          "y": 146,
+          "w": 532,
+          "h": 48
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "text",
+           "name": "",
+           "description": "",
+           "states": [
+            "editable",
+            "enabled",
+            "focusable",
+            "multi-line",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 41,
+            "y": 147,
+            "w": 530,
+            "h": 46
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "EditableText",
+            "Text"
+           ],
+           "text": "line one\nline two",
+           "text_length": 17
+          },
+          {
+           "role": "scroll bar",
+           "name": "",
+           "description": "",
+           "states": [
+            "enabled",
+            "horizontal",
+            "sensitive",
+            "visible"
+           ],
+           "extents": {
+            "x": -2147483648,
+            "y": -2147483648,
+            "w": 1,
+            "h": 1
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Value"
+           ],
+           "value": 0.0
+          },
+          {
+           "role": "scroll bar",
+           "name": "",
+           "description": "",
+           "states": [
+            "enabled",
+            "sensitive",
+            "vertical",
+            "visible"
+           ],
+           "extents": {
+            "x": -2147483648,
+            "y": -2147483648,
+            "w": 1,
+            "h": 1
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Value"
+           ],
+           "value": 0.0
+          }
+         ]
+        },
+        {
+         "role": "check box",
+         "name": "Enable feature",
+         "description": "",
+         "states": [
+          "enabled",
+          "focusable",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 40,
+          "y": 204,
+          "w": 532,
+          "h": 22
+         },
+         "interfaces": [
+          "Accessible",
+          "Action",
+          "Collection",
+          "Component",
+          "Image"
+         ],
+         "actions": [
+          {
+           "index": 0,
+           "name": "click",
+           "description": "Clicks the button"
+          }
+         ]
+        },
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "horizontal",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 40,
+          "y": 236,
+          "w": 532,
+          "h": 26
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "label",
+           "name": "Dark mode",
+           "description": "",
+           "states": [
+            "enabled",
+            "multi-line",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 40,
+            "y": 236,
+            "w": 80,
+            "h": 26
+           },
+           "interfaces": [
+            "Accessible",
+            "Collection",
+            "Component",
+            "Hypertext",
+            "Text"
+           ],
+           "text": "Dark mode",
+           "text_length": 9
+          },
+          {
+           "role": "toggle button",
+           "name": "",
+           "description": "",
+           "states": [
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 128,
+            "y": 236,
+            "w": 50,
+            "h": 26
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "toggle",
+             "description": "Toggles the switch"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "role": "filler",
+         "name": "",
+         "description": "",
+         "states": [
+          "enabled",
+          "horizontal",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 40,
+          "y": 272,
+          "w": 532,
+          "h": 34
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component"
+         ],
+         "children": [
+          {
+           "role": "push button",
+           "name": "Run Action",
+           "description": "",
+           "states": [
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 40,
+            "y": 272,
+            "w": 113,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "Image"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "click",
+             "description": "Clicks the button"
+            }
+           ]
+          },
+          {
+           "role": "push button",
+           "name": "Secondary Action",
+           "description": "",
+           "states": [
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 161,
+            "y": 272,
+            "w": 162,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "Image"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "click",
+             "description": "Clicks the button"
+            }
+           ]
+          },
+          {
+           "role": "push button",
+           "name": "Quit",
+           "description": "",
+           "states": [
+            "enabled",
+            "focusable",
+            "sensitive",
+            "showing",
+            "visible"
+           ],
+           "extents": {
+            "x": 507,
+            "y": 272,
+            "w": 65,
+            "h": 34
+           },
+           "interfaces": [
+            "Accessible",
+            "Action",
+            "Collection",
+            "Component",
+            "Image"
+           ],
+           "actions": [
+            {
+             "index": 0,
+             "name": "click",
+             "description": "Clicks the button"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "role": "label",
+         "name": "clicks=0 secondary=0 checkbox=False switch=False entry='initial'",
+         "description": "",
+         "states": [
+          "enabled",
+          "multi-line",
+          "sensitive",
+          "showing",
+          "visible"
+         ],
+         "extents": {
+          "x": 40,
+          "y": 316,
+          "w": 532,
+          "h": 18
+         },
+         "interfaces": [
+          "Accessible",
+          "Collection",
+          "Component",
+          "Hypertext",
+          "Text"
+         ],
+         "text": "clicks=0 secondary=0 checkbox=False switch=False entry='initial'",
+         "text_length": 64
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "node_count": 27
+}

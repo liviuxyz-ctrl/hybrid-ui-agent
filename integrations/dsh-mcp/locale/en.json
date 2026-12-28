@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Hybrid UI Agent (Linux)",
+    "description": "Accessibility-first control of real Linux desktop apps on X11 and Wayland through MCP: snapshots with hitboxes, safe semantic actions, and isolated real Mousepad + GIMP demos.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,249 @@
+{
+ "backend": "wayland",
+ "app_name": "hybrid-probe-wayland",
+ "app_pid": 860,
+ "state_path": "/tmp/hybrid-probe/state-wayland.json",
+ "steps": [
+  {
+   "step": "button.do_action(0)",
+   "role": "push button",
+   "name": "Run Action",
+   "action": {
+    "return": true,
+    "error": null
+   },
+   "ts": 1798057862.5393043,
+   "before": {
+    "event": "mapped-first",
+    "clicks": 0,
+    "secondary_clicks": 0,
+    "checkbox": false,
+    "switch_on": false,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=0 secondary=0 checkbox=False switch=False entry='initial'",
+    "ts": 1798057845.9975176
+   },
+   "after_state": {
+    "event": "button-clicked",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": false,
+    "switch_on": false,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=1 secondary=0 checkbox=False switch=False entry='initial'",
+    "ts": 1798057862.018922
+   },
+   "after_atspi": {
+    "texts": [
+     "initial",
+     "line one\nline two"
+    ],
+    "checkbox_checked": false,
+    "switch_checked": false,
+    "status_label": "clicks=1 secondary=0 checkbox=False switch=False entry='initial'"
+   }
+  },
+  {
+   "step": "checkbox.do_action(0)",
+   "role": "check box",
+   "name": "Enable feature",
+   "action": {
+    "return": true,
+    "error": null
+   },
+   "ts": 1798057863.0637424,
+   "before": {
+    "event": "button-clicked",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": false,
+    "switch_on": false,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=1 secondary=0 checkbox=False switch=False entry='initial'",
+    "ts": 1798057862.018922
+   },
+   "after_state": {
+    "event": "checkbox-toggled",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": false,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=False entry='initial'",
+    "ts": 1798057862.5442507
+   },
+   "after_atspi": {
+    "texts": [
+     "initial",
+     "line one\nline two"
+    ],
+    "checkbox_checked": true,
+    "switch_checked": false,
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=False entry='initial'"
+   }
+  },
+  {
+   "step": "switch.do_action(0)",
+   "role": "toggle button",
+   "name": "",
+   "action": {
+    "return": true,
+    "error": null
+   },
+   "ts": 1798057863.588771,
+   "before": {
+    "event": "checkbox-toggled",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": false,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=False entry='initial'",
+    "ts": 1798057862.5442507
+   },
+   "after_state": {
+    "event": "switch-toggled",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": true,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='initial'",
+    "ts": 1798057863.0688717
+   },
+   "after_atspi": {
+    "texts": [
+     "initial",
+     "line one\nline two"
+    ],
+    "checkbox_checked": true,
+    "switch_checked": true,
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='initial'"
+   }
+  },
+  {
+   "step": "entry.EditableText.set_text_contents",
+   "role": "text",
+   "name": "",
+   "action": {
+    "return": true,
+    "error": null,
+    "text_before": "initial",
+    "text_after": "set-by-atspi",
+    "state_after": {
+     "event": "entry-changed",
+     "clicks": 1,
+     "secondary_clicks": 0,
+     "checkbox": true,
+     "switch_on": true,
+     "entry_text": "set-by-atspi",
+     "entry_get_text": "set-by-atspi",
+     "textview_text": "line one\nline two",
+     "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi'",
+     "ts": 1798057863.595464
+    }
+   },
+   "ts": 1798057864.00918,
+   "before": {
+    "event": "switch-toggled",
+    "clicks": 1,
+    "secondary_clicks": 0,
+    "checkbox": true,
+    "switch_on": true,
+    "entry_text": "initial",
+    "entry_get_text": "initial",
+    "textview_text": "line one\nline two",
+    "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='initial'",
+    "ts": 1798057863.0688717
+   }
+  },
+  {
+   "step": "textview.EditableText.set_text_contents",
+   "role": "text",
+   "name": "",
+   "action": {
+    "return": true,
+    "error": null,
+    "text_before": "line one\nline two",
+    "text_after": "replaced via AT-SPI",
+    "state_after": {
+     "event": "textview-changed",
+     "clicks": 1,
+     "secondary_clicks": 0,
+     "checkbox": true,
+     "switch_on": true,
+     "entry_text": "set-by-atspi",
+     "entry_get_text": "set-by-atspi",
+     "textview_text": "replaced via AT-SPI",
+     "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi'",
+     "ts": 1798057864.0103657
+    }
+   },
+   "ts": 1798057864.4185808
+  },
+  {
+   "step": "entry.EditableText.insert_text",
+   "role": "text",
+   "name": "",
+   "action": {
+    "return": true,
+    "error": null,
+    "text_after": "set-by-atspi +insert",
+    "state_after": {
+     "event": "entry-changed",
+     "clicks": 1,
+     "secondary_clicks": 0,
+     "checkbox": true,
+     "switch_on": true,
+     "entry_text": "set-by-atspi +insert",
+     "entry_get_text": "set-by-atspi +insert",
+     "textview_text": "replaced via AT-SPI",
+     "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+     "ts": 1798057864.4207397
+    }
+   },
+   "ts": 1798057864.82237
+  },
+  {
+   "step": "entry.Component.grab_focus",
+   "role": "text",
+   "name": "",
+   "action": {
+    "return": true,
+    "error": null,
+    "focused_roles": [
+     "text"
+    ]
+   },
+   "ts": 1798057865.1371176
+  }
+ ],
+ "final_state": {
+  "event": "mapped-first",
+  "clicks": 1,
+  "secondary_clicks": 0,
+  "checkbox": true,
+  "switch_on": true,
+  "entry_text": "set-by-atspi +insert",
+  "entry_get_text": "set-by-atspi +insert",
+  "textview_text": "replaced via AT-SPI",
+  "status_label": "clicks=1 secondary=0 checkbox=True switch=True entry='set-by-atspi +insert'",
+  "ts": 1798057864.8232667
+ },
+ "final_texts": [
+  "set-by-atspi +insert",
+  "replaced via AT-SPI"
+ ]
+}

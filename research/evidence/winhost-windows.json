@@ -1,0 +1,26 @@
+[
+  {
+    "Handle": "2360684",
+    "Pid": "24100",
+    "Class": "RAIL_WINDOW",
+    "Left": 924,
+    "Top": 311,
+    "Right": 1536,
+    "Bottom": 820,
+    "Width": 612,
+    "Height": 509,
+    "Title": "[WARN:COPY MODE] Hybrid Probe WAYLAND (Ubuntu-24.04)"
+  },
+  {
+    "Handle": "32638214",
+    "Pid": "24100",
+    "Class": "RAIL_WINDOW",
+    "Left": -12,
+    "Top": -12,
+    "Right": 646,
+    "Bottom": 505,
+    "Width": 658,
+    "Height": 517,
+    "Title": "[WARN:COPY MODE] Hybrid Probe X11 (Ubuntu-24.04)"
+  }
+]

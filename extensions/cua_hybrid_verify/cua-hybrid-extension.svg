@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960" role="img" aria-labelledby="title desc">
+  <title id="title">hybrid-verify — a custom evidence layer extending CUA Driver</title>
+  <desc id="desc">CUA Driver performs a background File Save and truthfully returns effect unverifiable. The hybrid-verify MCP sidecar reads the real file and pixel/AT-SPI oracles, then upgrades the receipt to effect confirmed only when independent evidence proves the postcondition. No fork, no desktop input.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071625"/><stop offset="0.55" stop-color="#0b2236"/><stop offset="1" stop-color="#121b2c"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#64e3bb"/><stop offset="1" stop-color="#79cbf4"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffcf8d"/><stop offset="1" stop-color="#ff9f7a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1c3c55" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrowMint" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64e3bb"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffcf8d"/></marker>
+    <marker id="arrowDim" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#6d8aa4"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
+      .mono{font-family:Consolas,'Cascadia Mono','Courier New',monospace}
+      .k{font-family:Consolas,monospace;font-size:11px;letter-spacing:1.4px;font-weight:700}
+      .t{font-size:24px;font-weight:700;fill:#f2fafd}
+      .p{font-size:13px;fill:#b6ccdc;line-height:1.5}
+      .small{font-size:11.5px;fill:#8fa9bd}
+      .card{fill:#0d2135;stroke:#28465e;stroke-width:1.4}
+      .chip{font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.4px}
+    </style>
+  </defs>
+
+  <rect width="1440" height="960" fill="url(#bg)"/>
+  <rect width="1440" height="960" fill="url(#grid)"/>
+  <circle cx="1370" cy="70" r="230" fill="#64e3bb" opacity="0.035"/>
+  <circle cx="60" cy="900" r="260" fill="#79cbf4" opacity="0.03"/>
+
+  <!-- Header -->
+  <text x="64" y="54" class="k" fill="#64e3bb">CUSTOM EXTENSION &#160;·&#160; HYBRID-VERIFY &#160;·&#160; AN MCP SIDECAR FOR CUA</text>
+  <text x="1376" y="54" text-anchor="end" class="mono" font-size="12" fill="#7e9bb2">v0.1.0 &#160;·&#160; built from our learnings &#160;·&#160; 2026-12-24</text>
+  <text x="64" y="124" font-size="56" font-weight="800" fill="#f4fbff">CUA does. <tspan fill="url(#mint)">We prove.</tspan></text>
+  <text x="64" y="160" font-size="17" fill="#b9d0e0">Extend CUA Driver without forking it: a companion MCP server that turns an honest <tspan class="mono" fill="#ffcf8d" font-size="15">effect: unverifiable</tspan> into evidence — or refuses to.</text>
+
+  <!-- LEFT: CUA driver -->
+  <rect x="64" y="206" width="392" height="458" rx="22" class="card"/>
+  <rect x="64" y="206" width="392" height="7" rx="3.5" fill="#79cbf4"/>
+  <text x="92" y="248" class="k" fill="#79cbf4">01 &#160; ENGINE</text>
+  <text x="92" y="286" class="t">CUA Driver 0.85.0</text>
+  <text x="92" y="312" class="p">The hands and eyes: drives real apps, routes input,</text>
+  <text x="92" y="332" class="p">returns an honest structured receipt.</text>
+
+  <rect x="92" y="358" width="336" height="56" rx="10" fill="#071827" stroke="#254a64"/>
+  <text x="108" y="381" class="mono" font-size="12.5" fill="#e7f5fd">invoke_menu  ["File","Save"]</text>
+  <text x="108" y="401" class="small">delivery: background &#160;·&#160; focus untouched</text>
+  <path d="M92 444h336" stroke="#21445c" stroke-dasharray="3 5"/>
+  <text x="92" y="473" class="k" fill="#ffcf8d">RECEIPT IT RETURNS</text>
+  <rect x="92" y="488" width="336" height="110" rx="12" fill="#231d16" stroke="#8b6334"/>
+  <text x="110" y="518" class="mono" font-size="13" fill="#ffcf8d">effect: "unverifiable"</text>
+  <text x="110" y="543" class="mono" font-size="11.5" fill="#c9d5df">route: "accessibility"</text>
+  <text x="110" y="562" class="small" fill="#c8ad84">“The menu item was invoked but its effect is not</text>
+  <text x="110" y="579" class="small" fill="#c8ad84">confirmed. Read the window … before invoking again.”</text>
+  <text x="92" y="634" class="small">Honest, not a failure. CUA stops at <tspan fill="#ffcf8d">sent</tspan>.</text>
+
+  <!-- Arrow engine -> verify -->
+  <path d="M470 352H538" stroke="#64e3bb" stroke-width="2.4" marker-end="url(#arrowMint)"/>
+  <text x="504" y="338" text-anchor="middle" class="chip" fill="#64e3bb">SIDE</text>
+  <text x="504" y="372" text-anchor="middle" class="chip" fill="#64e3bb">CAR</text>
+  <path d="M470 580H538" stroke="#ffcf8d" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowAmber)"/>
+  <text x="504" y="604" text-anchor="middle" class="small" fill="#d9b788">receipt</text>
+
+  <!-- MIDDLE: hybrid-verify -->
+  <rect x="552" y="206" width="404" height="458" rx="22" fill="#0c2630" stroke="#3a9a89" stroke-width="1.8"/>
+  <rect x="552" y="206" width="404" height="7" rx="3.5" fill="url(#mint)"/>
+  <text x="580" y="248" class="k" fill="#64e3bb">02 &#160; EXTENSION &#160;·&#160; OUR LAYER</text>
+  <text x="580" y="286" class="t">hybrid-verify</text>
+  <text x="580" y="312" class="p">MCP stdio companion. No desktop input — only reads</text>
+  <text x="580" y="332" class="p">real-world postconditions and merges receipts.</text>
+
+  <g class="mono" font-size="11.5">
+    <rect x="580" y="354" width="348" height="40" rx="9" fill="#071e2a" stroke="#245869"/>
+    <text x="596" y="379" fill="#9fe9d6">verify_file</text><text x="784" y="379" fill="#a9c2d3">sha256 · bytes · text</text>
+    <rect x="580" y="402" width="348" height="40" rx="9" fill="#071e2a" stroke="#245869"/>
+    <text x="596" y="427" fill="#9fe9d6">verify_image_transform</text><text x="872" y="427" fill="#a9c2d3">pixel oracle</text>
+    <rect x="580" y="450" width="348" height="40" rx="9" fill="#071e2a" stroke="#245869"/>
+    <text x="596" y="475" fill="#9fe9d6">verify_ui_text</text><text x="784" y="475" fill="#a9c2d3">fresh AT-SPI read</text>
+    <rect x="580" y="498" width="348" height="40" rx="9" fill="#071e2a" stroke="#245869"/>
+    <text x="596" y="523" fill="#9fe9d6">upgrade_cua_receipt</text><text x="816" y="523" fill="#a9c2d3">merge + conflict guard</text>
+  </g>
+  <rect x="580" y="556" width="348" height="80" rx="12" fill="#07231f" stroke="#2c7d6b"/>
+  <text x="596" y="580" class="k" fill="#64e3bb">POLICY OF THE LAYER</text>
+  <text x="596" y="602" class="small" fill="#b7d9d1">Oracle confirmed + driver not refused → upgrade</text>
+  <text x="596" y="620" class="small" fill="#b7d9d1">Oracle refuted → refute &#160;·&#160; Oracle unknown → leave unverifiable</text>
+
+  <!-- Arrow verify -> result -->
+  <path d="M964 352H1036" stroke="#64e3bb" stroke-width="2.4" marker-end="url(#arrowMint)"/>
+  <text x="1000" y="337" text-anchor="middle" class="chip" fill="#64e3bb">PROOF</text>
+
+  <!-- RIGHT: upgraded receipt -->
+  <rect x="1052" y="206" width="324" height="458" rx="22" fill="#0d2924" stroke="#3da58f" stroke-width="1.8"/>
+  <rect x="1052" y="206" width="324" height="7" rx="3.5" fill="url(#mint)"/>
+  <text x="1078" y="248" class="k" fill="#64e3bb">03 &#160; EVIDENCE</text>
+  <text x="1078" y="286" class="t">Receipt upgraded</text>
+  <text x="1078" y="312" class="p">Only because the file on disk says so.</text>
+
+  <g>
+    <rect x="1078" y="334" width="272" height="172" rx="12" fill="#071b19" stroke="#2a6b5d"/>
+    <text x="1094" y="359" class="k" fill="#64e3bb">ORACLE: FILE</text>
+    <text x="1094" y="385" class="mono" font-size="11.5" fill="#bfe9de">changed_vs_previous  <tspan fill="#64e3bb">✓ true</tspan></text>
+    <text x="1094" y="408" class="mono" font-size="11.5" fill="#bfe9de">text_matches        <tspan fill="#64e3bb">✓ true</tspan></text>
+    <text x="1094" y="431" class="mono" font-size="11.5" fill="#bfe9de">bytes               73</text>
+    <text x="1094" y="454" class="mono" font-size="10.5" fill="#8fb6aa">sha afce223e…c1d02ea</text>
+    <text x="1094" y="480" class="small" fill="#8fb6aa">read independently from disk</text>
+  </g>
+  <rect x="1078" y="522" width="272" height="98" rx="12" fill="#0a3a32" stroke="#64e3bb" stroke-width="1.6"/>
+  <text x="1094" y="550" class="k" fill="#b9f4e4">MERGED RECEIPT</text>
+  <text x="1094" y="578" class="mono" font-size="15" font-weight="700" fill="#64e3bb">effect: "confirmed"</text>
+  <text x="1094" y="602" class="mono" font-size="11.5" fill="#a4d6ca">upgraded: true  ·  from: "unverifiable"</text>
+
+  <text x="1078" y="646" class="small" fill="#a4c6bd">CUA’s report stays in the audit trail. Nothing is erased.</text>
+
+  <!-- Bottom strip -->
+  <rect x="64" y="696" width="1312" height="150" rx="20" fill="#0b1e30" stroke="#29475e"/>
+  <text x="92" y="728" class="k" fill="#79cbf4">THE CUSTOM PART &#160;·&#160; WHAT WE ADDED FROM OUR LEARNINGS</text>
+  <g font-size="12.5" fill="#d1e1ee">
+    <circle cx="104" cy="763" r="13" fill="#143c58"/><text x="104" y="768" text-anchor="middle" class="mono" font-size="11" fill="#79cbf4">1</text>
+    <text x="128" y="760" font-weight="700" fill="#f2fafd">CUA acts</text><text x="128" y="779" class="small">real receipt, including “unverifiable”</text>
+    <path d="M314 762H360" stroke="#6d8aa4" stroke-width="1.6" marker-end="url(#arrowDim)"/>
+    <circle cx="390" cy="763" r="13" fill="#123d35"/><text x="390" y="768" text-anchor="middle" class="mono" font-size="11" fill="#64e3bb">2</text>
+    <text x="414" y="760" font-weight="700" fill="#f2fafd">Oracle reads the world</text><text x="414" y="779" class="small">file sha/text · pixels · fresh AT-SPI</text>
+    <path d="M716 762H762" stroke="#6d8aa4" stroke-width="1.6" marker-end="url(#arrowDim)"/>
+    <circle cx="792" cy="763" r="13" fill="#3a2c18"/><text x="792" y="768" text-anchor="middle" class="mono" font-size="11" fill="#ffcf8d">3</text>
+    <text x="816" y="760" font-weight="700" fill="#f2fafd">Receipt upgraded — or refused</text><text x="816" y="779" class="small">basis = driver + oracle; conflict guard on contradictions</text>
+  </g>
+  <path d="M92 805H1348" stroke="#1e3c52" stroke-dasharray="3 5"/>
+  <text x="92" y="828" class="small">Validated on archived CUA 0.85.0 receipt: background File→Save <tspan class="mono" fill="#ffcf8d">effect:unverifiable</tspan> + real saved text → <tspan class="mono" fill="#64e3bb">confirmed</tspan>.</text>
+
+  <!-- Footer -->
+  <text x="64" y="896" class="mono" font-size="11.5" fill="#6f8ca2">17 selftests PASS &#160;·&#160; MCP stdio &#160;·&#160; no fork &#160;·&#160; no desktop input &#160;·&#160; no network</text>
+  <text x="1376" y="896" text-anchor="end" class="mono" font-size="11.5" fill="#6f8ca2">GIMP oracle: MAE 2.332 &#160;·&#160; edge 44.25→17.182 &#160;·&#160; hybrid-ui-agent / hybrid-verify</text>
+  <text x="720" y="934" text-anchor="middle" class="small" fill="#5e7a90">CUA is the broad engine. hybrid-verify is the proof layer. One owner per window.</text>
+</svg>

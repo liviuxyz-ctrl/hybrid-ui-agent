@@ -1,0 +1,44 @@
+{
+  "provenance": {
+    "cua_receipt": "evidence/cua-receipt.json (CUA Driver 0.85.0, isolated Mousepad)",
+    "saved_text": "evidence/cua-typed-save.md",
+    "oracle": "verify_file with expected_text + previous hash"
+  },
+  "receipt": {
+    "ok": true,
+    "effect": "confirmed",
+    "upgraded": true,
+    "conflict": false,
+    "driver": {
+      "effect": "unverifiable",
+      "route": "accessibility",
+      "delivery": {
+        "mode": "background"
+      },
+      "summary": "Resolved the live native menu path and dispatched its final accessibility action (delivery_mode=background, focus untouched); verify the command's semantic effect from fresh state.",
+      "hint": "The menu item was invoked but its effect is not confirmed. Read the window for a new dialog or change before invoking it again.",
+      "next_call": null
+    },
+    "oracle": {
+      "kind": "file",
+      "result": {
+        "effect": "confirmed",
+        "ok": true,
+        "checks": {
+          "changed_vs_previous": true,
+          "text_matches": true
+        },
+        "evidence": {
+          "path": "<repo>/extensions/cua_hybrid_verify/evidence/cua-typed-save.md",
+          "sha256": "afce223e37ca29c4c16f1538bc458e3e59f59229fb65a4e160543d484c1d02ea",
+          "bytes": 73,
+          "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text_chars": 73
+        },
+        "hint": "File postcondition proved."
+      }
+    },
+    "basis": "driver reported 'unverifiable'; independent file oracle reported 'confirmed'",
+    "hint": "Postcondition independently proved; driver receipt upgraded."
+  }
+}

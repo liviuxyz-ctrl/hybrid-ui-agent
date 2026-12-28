@@ -1,0 +1,1066 @@
+{
+  "generated_at": "2026-12-24T00:13:02+0200",
+  "project": "hybrid-ui-agent",
+  "subject": "real installed GIMP 2.10.36 — real PNG edit and overwrite",
+  "note": "Untouched real GIMP screenshots cropped from full private Xvfb frames; no browser, no mock UI, no synthetic pointer/keyboard events.",
+  "runs": {
+    "gimp-x11": {
+      "key": "gimp-x11",
+      "app": "GIMP 2.10.36 — installed GNU Image Manipulation Program",
+      "backend": "x11",
+      "backend_label": "atspi+x11",
+      "isolation": "private Xvfb X server 127.0.0.1:80 (1600x1000) over loopback; no visible WSLg window; no pointer/keyboard fallback",
+      "goal": "Invert colours, apply Gaussian Blur through its real dialog, flip horizontally, and overwrite the real PNG.",
+      "started_at": "2026-12-24T00:13:02+0200",
+      "coordinate_space": "atspi_x11_screen_coords",
+      "frame_width": 1394,
+      "frame_height": 778,
+      "origin_x": 200,
+      "origin_y": 100,
+      "frames": [
+        {
+          "id": "screen-19c138c5520c",
+          "path": "<repo>/docs/showcase/gimp/raw/frames/00-initial.png",
+          "frame": "docs/showcase/gimp/raw/frames/00-initial.png",
+          "width": 1394,
+          "height": 778,
+          "origin_x": 200,
+          "origin_y": 100,
+          "sha256": "19c138c5520c9f752a8b8c71d0518afe87f6eb1875743e14100699770811f410",
+          "format": "png",
+          "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+          "is_primary": false
+        },
+        {
+          "id": "screen-23c9238b50cd",
+          "path": "<repo>/docs/showcase/gimp/raw/frames/01-01-colors-invert.png",
+          "frame": "docs/showcase/gimp/raw/frames/01-01-colors-invert.png",
+          "width": 1394,
+          "height": 778,
+          "origin_x": 200,
+          "origin_y": 100,
+          "sha256": "23c9238b50cd68f1f1a2a29b466cce8fd8fd5811efc45807c08f5abf275ae380",
+          "format": "png",
+          "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+          "is_primary": false
+        },
+        {
+          "id": "screen-1b9e9a89846d",
+          "path": "<repo>/docs/showcase/gimp/raw/frames/02-02-open-gaussian-blur.png",
+          "frame": "docs/showcase/gimp/raw/frames/02-02-open-gaussian-blur.png",
+          "width": 1394,
+          "height": 778,
+          "origin_x": 200,
+          "origin_y": 100,
+          "sha256": "1b9e9a89846d76a802c347f342750bc6def0b66539a0765b9756bd19ef00c94c",
+          "format": "png",
+          "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+          "is_primary": false
+        },
+        {
+          "id": "screen-2de5549860b7",
+          "path": "<repo>/docs/showcase/gimp/raw/frames/03-03-apply-gaussian-blur.png",
+          "frame": "docs/showcase/gimp/raw/frames/03-03-apply-gaussian-blur.png",
+          "width": 1394,
+          "height": 778,
+          "origin_x": 200,
+          "origin_y": 100,
+          "sha256": "2de5549860b774330eb274b09b4a77ed9e9bf4318cddad29a8f16e6a74626472",
+          "format": "png",
+          "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+          "is_primary": false
+        },
+        {
+          "id": "screen-f20e8fb307b2",
+          "path": "<repo>/docs/showcase/gimp/raw/frames/04-04-flip-horizontally.png",
+          "frame": "docs/showcase/gimp/raw/frames/04-04-flip-horizontally.png",
+          "width": 1394,
+          "height": 778,
+          "origin_x": 200,
+          "origin_y": 100,
+          "sha256": "f20e8fb307b2c7eeb4af3c21900ef52f4bc450df0991a12f4d1348a49193c937",
+          "format": "png",
+          "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+          "is_primary": false
+        },
+        {
+          "id": "screen-bd9b32666e5f",
+          "path": "<repo>/docs/showcase/gimp/raw/frames/05-05-overwrite-source.png",
+          "frame": "docs/showcase/gimp/raw/frames/05-05-overwrite-source.png",
+          "width": 1394,
+          "height": 778,
+          "origin_x": 200,
+          "origin_y": 100,
+          "sha256": "bd9b32666e5fcbb30f42fb9cc328121a045db0dd0b7cb39af0e41cb3c2befbed",
+          "format": "png",
+          "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+          "is_primary": false
+        }
+      ],
+      "initial_frame": {
+        "id": "screen-19c138c5520c",
+        "path": "<repo>/docs/showcase/gimp/raw/frames/00-initial.png",
+        "frame": "docs/showcase/gimp/raw/frames/00-initial.png",
+        "width": 1394,
+        "height": 778,
+        "origin_x": 200,
+        "origin_y": 100,
+        "sha256": "19c138c5520c9f752a8b8c71d0518afe87f6eb1875743e14100699770811f410",
+        "format": "png",
+        "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+        "is_primary": false
+      },
+      "final_frame": {
+        "id": "screen-bd9b32666e5f",
+        "path": "<repo>/docs/showcase/gimp/raw/frames/05-05-overwrite-source.png",
+        "frame": "docs/showcase/gimp/raw/frames/05-05-overwrite-source.png",
+        "width": 1394,
+        "height": 778,
+        "origin_x": 200,
+        "origin_y": 100,
+        "sha256": "bd9b32666e5fcbb30f42fb9cc328121a045db0dd0b7cb39af0e41cb3c2befbed",
+        "format": "png",
+        "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+        "is_primary": false
+      },
+      "steps": [
+        {
+          "index": 1,
+          "label": "01-colors-invert",
+          "action": {
+            "kind": "invoke",
+            "target_id": "n0315",
+            "button": "left",
+            "ms": 0
+          },
+          "surface": "AT-SPI semantic menu/button",
+          "ok": true,
+          "executed": true,
+          "message": "invoked AT-SPI action 'click' on n0315",
+          "duration_ms": 2900.8,
+          "target": {
+            "id": "n0315",
+            "role": "menu item",
+            "name": "Invert",
+            "path": "filler / menu bar / Colors / Invert",
+            "bounds": null,
+            "actions": [
+              "click"
+            ]
+          },
+          "dialog": null,
+          "verification": {
+            "policy": {
+              "decision": "allow",
+              "reason": "semantic action on current non-sensitive showing node",
+              "target_id": "n0315",
+              "target_role": "menu item",
+              "target_name": "Invert"
+            },
+            "native_return": true,
+            "snapshot_before": "snap-16efce712bd0",
+            "snapshot_after": "snap-5291a8571503",
+            "node_count_before": 1108,
+            "node_count_after": 1110,
+            "focused_before": "n1033",
+            "focused_after": null,
+            "warnings_after": [],
+            "target_present_after": true,
+            "value_before": "Invert",
+            "value_after": "Invert",
+            "states_before": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "states_after": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "name_before": "Invert",
+            "name_after": "Invert",
+            "changed_node_ids": [
+              "n0001",
+              "n0036",
+              "n0418",
+              "n0419",
+              "n0420",
+              "n0421",
+              "n0422",
+              "n0423",
+              "n0424",
+              "n0425",
+              "n0426",
+              "n0427",
+              "n0428",
+              "n0429",
+              "n0430",
+              "n0431",
+              "n0432",
+              "n0433",
+              "n0434",
+              "n0435",
+              "n0436",
+              "n0437",
+              "n0438",
+              "n0439",
+              "n0440",
+              "n0441",
+              "n0442",
+              "n0443",
+              "n0444",
+              "n0445",
+              "n0446",
+              "n0447",
+              "n0448",
+              "n0449",
+              "n0450",
+              "n0451",
+              "n0452",
+              "n0453",
+              "n0454",
+              "n0455"
+            ],
+            "changed_count": 489
+          },
+          "state_before": {
+            "window_title": "[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": false,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "state_after": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "snapshot_before": "snap-16efce712bd0",
+          "snapshot_after": "snap-5291a8571503",
+          "frame_after": {
+            "id": "screen-23c9238b50cd",
+            "path": "<repo>/docs/showcase/gimp/raw/frames/01-01-colors-invert.png",
+            "frame": "docs/showcase/gimp/raw/frames/01-01-colors-invert.png",
+            "width": 1394,
+            "height": 778,
+            "origin_x": 200,
+            "origin_y": 100,
+            "sha256": "23c9238b50cd68f1f1a2a29b466cce8fd8fd5811efc45807c08f5abf275ae380",
+            "format": "png",
+            "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+            "is_primary": false
+          },
+          "title_after": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP"
+        },
+        {
+          "index": 2,
+          "label": "02-open-gaussian-blur",
+          "action": {
+            "kind": "invoke",
+            "target_id": "n0426",
+            "button": "left",
+            "ms": 0
+          },
+          "surface": "AT-SPI semantic menu/button",
+          "ok": true,
+          "executed": true,
+          "message": "invoked AT-SPI action 'click' on n0426",
+          "duration_ms": 3004.2,
+          "target": {
+            "id": "n0426",
+            "role": "menu item",
+            "name": "Gaussian Blur...",
+            "path": "menu bar / Filters / Blur / Gaussian Blur...",
+            "bounds": null,
+            "actions": [
+              "click"
+            ]
+          },
+          "dialog": {
+            "id": "n1077",
+            "name": "Gaussian Blur",
+            "bounds": {
+              "x": 615,
+              "y": 409,
+              "w": 370,
+              "h": 313
+            },
+            "buttons": [
+              {
+                "id": "n1120",
+                "name": "OK",
+                "bounds": {
+                  "x": 894,
+                  "y": 687,
+                  "w": 85,
+                  "h": 29
+                },
+                "actions": [
+                  "click",
+                  "press",
+                  "release"
+                ]
+              },
+              {
+                "id": "n1121",
+                "name": "Cancel",
+                "bounds": {
+                  "x": 803,
+                  "y": 687,
+                  "w": 85,
+                  "h": 29
+                },
+                "actions": [
+                  "click",
+                  "press",
+                  "release"
+                ]
+              },
+              {
+                "id": "n1122",
+                "name": "Reset",
+                "bounds": {
+                  "x": 712,
+                  "y": 687,
+                  "w": 85,
+                  "h": 29
+                },
+                "actions": [
+                  "click",
+                  "press",
+                  "release"
+                ]
+              },
+              {
+                "id": "n1123",
+                "name": "Help",
+                "bounds": {
+                  "x": 621,
+                  "y": 687,
+                  "w": 85,
+                  "h": 29
+                },
+                "actions": [
+                  "click",
+                  "press",
+                  "release"
+                ]
+              }
+            ],
+            "spin_buttons": [
+              {
+                "id": "n0747",
+                "name": "",
+                "value": "3",
+                "bounds": {
+                  "x": 219,
+                  "y": 346,
+                  "w": 166,
+                  "h": 18
+                }
+              },
+              {
+                "id": "n0895",
+                "name": "",
+                "value": "10.0",
+                "bounds": {
+                  "x": 1394,
+                  "y": 421,
+                  "w": 197,
+                  "h": 18
+                }
+              },
+              {
+                "id": "n1009",
+                "name": "",
+                "value": "100.0",
+                "bounds": {
+                  "x": 1394,
+                  "y": 526,
+                  "w": 197,
+                  "h": 18
+                }
+              },
+              {
+                "id": "n1099",
+                "name": "",
+                "value": "1.50",
+                "bounds": {
+                  "x": 621,
+                  "y": 492,
+                  "w": 324,
+                  "h": 21
+                }
+              },
+              {
+                "id": "n1100",
+                "name": "",
+                "value": "1.50",
+                "bounds": {
+                  "x": 621,
+                  "y": 515,
+                  "w": 324,
+                  "h": 21
+                }
+              },
+              {
+                "id": "n1115",
+                "name": "",
+                "value": "100.0",
+                "bounds": null
+              }
+            ]
+          },
+          "verification": {
+            "policy": {
+              "decision": "allow",
+              "reason": "semantic action on current non-sensitive showing node",
+              "target_id": "n0426",
+              "target_role": "menu item",
+              "target_name": "Gaussian Blur..."
+            },
+            "native_return": true,
+            "snapshot_before": "snap-eebe32b66d1b",
+            "snapshot_after": "snap-1526397640d0",
+            "node_count_before": 1110,
+            "node_count_after": 1124,
+            "focused_before": null,
+            "focused_after": null,
+            "warnings_after": [],
+            "target_present_after": true,
+            "value_before": "Gaussian Blur...",
+            "value_after": "Focus Blur...",
+            "states_before": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "states_after": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "name_before": "Gaussian Blur...",
+            "name_after": "Focus Blur...",
+            "changed_node_ids": [
+              "n0418",
+              "n0419",
+              "n0421",
+              "n0422",
+              "n0423",
+              "n0424",
+              "n0425",
+              "n0426",
+              "n0427",
+              "n0428",
+              "n0429",
+              "n0430",
+              "n0431",
+              "n0432",
+              "n0433",
+              "n0434",
+              "n0435",
+              "n0436",
+              "n0437",
+              "n0438",
+              "n0439",
+              "n0440",
+              "n0441",
+              "n0442",
+              "n0443",
+              "n0444",
+              "n0445",
+              "n0446",
+              "n0447",
+              "n0448",
+              "n0449",
+              "n0450",
+              "n0451",
+              "n0452",
+              "n0453",
+              "n0454",
+              "n0455",
+              "n0456",
+              "n0457",
+              "n0458"
+            ],
+            "changed_count": 622
+          },
+          "state_before": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "state_after": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "snapshot_before": "snap-eebe32b66d1b",
+          "snapshot_after": "snap-1526397640d0",
+          "frame_after": {
+            "id": "screen-1b9e9a89846d",
+            "path": "<repo>/docs/showcase/gimp/raw/frames/02-02-open-gaussian-blur.png",
+            "frame": "docs/showcase/gimp/raw/frames/02-02-open-gaussian-blur.png",
+            "width": 1394,
+            "height": 778,
+            "origin_x": 200,
+            "origin_y": 100,
+            "sha256": "1b9e9a89846d76a802c347f342750bc6def0b66539a0765b9756bd19ef00c94c",
+            "format": "png",
+            "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+            "is_primary": false
+          },
+          "title_after": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+          "dialog_frame": {
+            "id": "screen-1b9e9a89846d",
+            "path": "<repo>/docs/showcase/gimp/raw/frames/02b-gaussian-dialog.png",
+            "frame": "docs/showcase/gimp/raw/frames/02b-gaussian-dialog.png",
+            "width": 1394,
+            "height": 778,
+            "origin_x": 200,
+            "origin_y": 100,
+            "sha256": "1b9e9a89846d76a802c347f342750bc6def0b66539a0765b9756bd19ef00c94c",
+            "format": "png",
+            "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+            "is_primary": false
+          }
+        },
+        {
+          "index": 3,
+          "label": "03-apply-gaussian-blur",
+          "action": {
+            "kind": "invoke",
+            "target_id": "n1120",
+            "button": "left",
+            "ms": 0,
+            "native_action": "click"
+          },
+          "surface": "AT-SPI semantic menu/button",
+          "ok": true,
+          "executed": true,
+          "message": "invoked AT-SPI action 'click' on n1120",
+          "duration_ms": 5244.0,
+          "target": {
+            "id": "n1120",
+            "role": "push button",
+            "name": "OK",
+            "path": "Gaussian Blur / filler / filler / OK",
+            "bounds": {
+              "x": 894,
+              "y": 687,
+              "w": 85,
+              "h": 29
+            },
+            "actions": [
+              "click",
+              "press",
+              "release"
+            ]
+          },
+          "dialog": null,
+          "verification": {
+            "policy": {
+              "decision": "allow",
+              "reason": "semantic action on current non-sensitive showing node",
+              "target_id": "n1120",
+              "target_role": "push button",
+              "target_name": "OK"
+            },
+            "native_return": true,
+            "snapshot_before": "snap-1526397640d0",
+            "snapshot_after": "snap-addf9407770e",
+            "node_count_before": 1124,
+            "node_count_after": 1077,
+            "focused_before": null,
+            "focused_after": null,
+            "warnings_after": [],
+            "target_present_after": false,
+            "changed_node_ids": [
+              "n0036",
+              "n0811",
+              "n0814",
+              "n0818"
+            ],
+            "changed_count": 4
+          },
+          "state_before": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "state_after": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "snapshot_before": "snap-1526397640d0",
+          "snapshot_after": "snap-99e939cd7a26",
+          "frame_after": {
+            "id": "screen-2de5549860b7",
+            "path": "<repo>/docs/showcase/gimp/raw/frames/03-03-apply-gaussian-blur.png",
+            "frame": "docs/showcase/gimp/raw/frames/03-03-apply-gaussian-blur.png",
+            "width": 1394,
+            "height": 778,
+            "origin_x": 200,
+            "origin_y": 100,
+            "sha256": "2de5549860b774330eb274b09b4a77ed9e9bf4318cddad29a8f16e6a74626472",
+            "format": "png",
+            "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+            "is_primary": false
+          },
+          "title_after": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP"
+        },
+        {
+          "index": 4,
+          "label": "04-flip-horizontally",
+          "action": {
+            "kind": "invoke",
+            "target_id": "n0210",
+            "button": "left",
+            "ms": 0
+          },
+          "surface": "AT-SPI semantic menu/button",
+          "ok": true,
+          "executed": true,
+          "message": "invoked AT-SPI action 'click' on n0210",
+          "duration_ms": 2918.9,
+          "target": {
+            "id": "n0210",
+            "role": "menu item",
+            "name": "Flip Horizontally",
+            "path": "menu bar / Image / Transform / Flip Horizontally",
+            "bounds": null,
+            "actions": [
+              "click"
+            ]
+          },
+          "dialog": null,
+          "verification": {
+            "policy": {
+              "decision": "allow",
+              "reason": "semantic action on current non-sensitive showing node",
+              "target_id": "n0210",
+              "target_role": "menu item",
+              "target_name": "Flip Horizontally"
+            },
+            "native_return": true,
+            "snapshot_before": "snap-fd8cee55067c",
+            "snapshot_after": "snap-cbe4a2a97a70",
+            "node_count_before": 1077,
+            "node_count_after": 1077,
+            "focused_before": null,
+            "focused_after": null,
+            "warnings_after": [],
+            "target_present_after": true,
+            "value_before": "Flip Horizontally",
+            "value_after": "Flip Horizontally",
+            "states_before": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "states_after": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "name_before": "Flip Horizontally",
+            "name_after": "Flip Horizontally",
+            "changed_node_ids": [
+              "n0036",
+              "n0811",
+              "n0818"
+            ],
+            "changed_count": 3
+          },
+          "state_before": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "state_after": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "snapshot_before": "snap-fd8cee55067c",
+          "snapshot_after": "snap-cbe4a2a97a70",
+          "frame_after": {
+            "id": "screen-f20e8fb307b2",
+            "path": "<repo>/docs/showcase/gimp/raw/frames/04-04-flip-horizontally.png",
+            "frame": "docs/showcase/gimp/raw/frames/04-04-flip-horizontally.png",
+            "width": 1394,
+            "height": 778,
+            "origin_x": 200,
+            "origin_y": 100,
+            "sha256": "f20e8fb307b2c7eeb4af3c21900ef52f4bc450df0991a12f4d1348a49193c937",
+            "format": "png",
+            "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+            "is_primary": false
+          },
+          "title_after": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP"
+        },
+        {
+          "index": 5,
+          "label": "05-overwrite-source",
+          "action": {
+            "kind": "invoke",
+            "target_id": "n0022",
+            "button": "left",
+            "ms": 0
+          },
+          "surface": "AT-SPI semantic menu/button",
+          "ok": true,
+          "executed": true,
+          "message": "invoked AT-SPI action 'click' on n0022",
+          "duration_ms": 2872.0,
+          "target": {
+            "id": "n0022",
+            "role": "menu item",
+            "name": "Overwrite source.png",
+            "path": "filler / menu bar / File / Overwrite source.png",
+            "bounds": null,
+            "actions": [
+              "click"
+            ]
+          },
+          "dialog": null,
+          "verification": {
+            "policy": {
+              "decision": "allow",
+              "reason": "semantic action on current non-sensitive showing node",
+              "target_id": "n0022",
+              "target_role": "menu item",
+              "target_name": "Overwrite source.png"
+            },
+            "native_return": true,
+            "snapshot_before": "snap-e14eb03acadf",
+            "snapshot_after": "snap-b47d7d45ab30",
+            "node_count_before": 1077,
+            "node_count_after": 1077,
+            "focused_before": null,
+            "focused_after": null,
+            "warnings_after": [],
+            "target_present_after": true,
+            "value_before": "Overwrite source.png",
+            "value_after": "Overwrite source.png",
+            "states_before": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "states_after": [
+              "enabled",
+              "sensitive",
+              "visible"
+            ],
+            "name_before": "Overwrite source.png",
+            "name_after": "Overwrite source.png",
+            "changed_node_ids": [
+              "n0001",
+              "n0642",
+              "n0811",
+              "n0818"
+            ],
+            "changed_count": 4
+          },
+          "state_before": {
+            "window_title": "*[source] (imported)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773",
+            "file_bytes": 34538,
+            "image_mean_rgb": [
+              23.63,
+              52.4,
+              66.87
+            ]
+          },
+          "state_after": {
+            "window_title": "*[source] (overwritten)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP",
+            "modified": true,
+            "file_sha256": "396e4538c0f7fe375c3b80b5a3cf4ab2c433d0dada2a7292c10372d509ff0992",
+            "file_bytes": 96231,
+            "image_mean_rgb": [
+              232.98,
+              205.6,
+              190.17
+            ]
+          },
+          "snapshot_before": "snap-e14eb03acadf",
+          "snapshot_after": "snap-b47d7d45ab30",
+          "frame_after": {
+            "id": "screen-bd9b32666e5f",
+            "path": "<repo>/docs/showcase/gimp/raw/frames/05-05-overwrite-source.png",
+            "frame": "docs/showcase/gimp/raw/frames/05-05-overwrite-source.png",
+            "width": 1394,
+            "height": 778,
+            "origin_x": 200,
+            "origin_y": 100,
+            "sha256": "bd9b32666e5fcbb30f42fb9cc328121a045db0dd0b7cb39af0e41cb3c2befbed",
+            "format": "png",
+            "source": "Xvfb full-screen capture cropped to GIMP frame (dialog-safe)",
+            "is_primary": false
+          },
+          "title_after": "*[source] (overwritten)-1.0 (RGB color 8-bit gamma integer, GIMP built-in sRGB, 1 layer) 960x640 – GIMP"
+        }
+      ],
+      "dialog": {
+        "id": "n1077",
+        "name": "Gaussian Blur",
+        "bounds": {
+          "x": 615,
+          "y": 409,
+          "w": 370,
+          "h": 313
+        },
+        "buttons": [
+          {
+            "id": "n1120",
+            "name": "OK",
+            "bounds": {
+              "x": 894,
+              "y": 687,
+              "w": 85,
+              "h": 29
+            },
+            "actions": [
+              "click",
+              "press",
+              "release"
+            ]
+          },
+          {
+            "id": "n1121",
+            "name": "Cancel",
+            "bounds": {
+              "x": 803,
+              "y": 687,
+              "w": 85,
+              "h": 29
+            },
+            "actions": [
+              "click",
+              "press",
+              "release"
+            ]
+          },
+          {
+            "id": "n1122",
+            "name": "Reset",
+            "bounds": {
+              "x": 712,
+              "y": 687,
+              "w": 85,
+              "h": 29
+            },
+            "actions": [
+              "click",
+              "press",
+              "release"
+            ]
+          },
+          {
+            "id": "n1123",
+            "name": "Help",
+            "bounds": {
+              "x": 621,
+              "y": 687,
+              "w": 85,
+              "h": 29
+            },
+            "actions": [
+              "click",
+              "press",
+              "release"
+            ]
+          }
+        ],
+        "spin_buttons": [
+          {
+            "id": "n0747",
+            "name": "",
+            "value": "3",
+            "bounds": {
+              "x": 219,
+              "y": 346,
+              "w": 166,
+              "h": 18
+            }
+          },
+          {
+            "id": "n0895",
+            "name": "",
+            "value": "10.0",
+            "bounds": {
+              "x": 1394,
+              "y": 421,
+              "w": 197,
+              "h": 18
+            }
+          },
+          {
+            "id": "n1009",
+            "name": "",
+            "value": "100.0",
+            "bounds": {
+              "x": 1394,
+              "y": 526,
+              "w": 197,
+              "h": 18
+            }
+          },
+          {
+            "id": "n1099",
+            "name": "",
+            "value": "1.50",
+            "bounds": {
+              "x": 621,
+              "y": 492,
+              "w": 324,
+              "h": 21
+            }
+          },
+          {
+            "id": "n1100",
+            "name": "",
+            "value": "1.50",
+            "bounds": {
+              "x": 621,
+              "y": 515,
+              "w": 324,
+              "h": 21
+            }
+          },
+          {
+            "id": "n1115",
+            "name": "",
+            "value": "100.0",
+            "bounds": null
+          }
+        ]
+      },
+      "all_actions_semantic": true,
+      "interaction_mode": "pure AT-SPI semantic — zero pointer events, zero synthetic keys",
+      "metrics_ms": {
+        "steps_total_excluding_startup": 16939.9
+      },
+      "source_initial": {
+        "width": 960,
+        "height": 640,
+        "mode": "RGB",
+        "mean_rgb": [
+          23.63,
+          52.4,
+          66.87
+        ],
+        "stddev_rgb": [
+          34.09,
+          42.93,
+          35.28
+        ],
+        "bytes": 34538,
+        "sha256": "156f0bbd48a7bbe34e2d0c9a7c9a6d3ee5aae96d3705fdc05eb22eae83109773"
+      },
+      "source_final": {
+        "width": 960,
+        "height": 640,
+        "mode": "RGB",
+        "mean_rgb": [
+          232.98,
+          205.6,
+          190.17
+        ],
+        "stddev_rgb": [
+          22.44,
+          27.41,
+          23.69
+        ],
+        "bytes": 96231,
+        "sha256": "396e4538c0f7fe375c3b80b5a3cf4ab2c433d0dada2a7292c10372d509ff0992"
+      },
+      "pixel_metrics": {
+        "size_before": [
+          960,
+          640
+        ],
+        "size_after": [
+          960,
+          640
+        ],
+        "same_size": true,
+        "mae_original_vs_final": 165.317,
+        "mae_inverted_mirrored_sharp_vs_final": 5.097,
+        "mae_inverted_mirrored_blur15_vs_final": 2.332,
+        "edge_energy_original": 40.945,
+        "edge_energy_sharp_expected": 44.25,
+        "edge_energy_final": 17.182,
+        "mean_rgb_original": [
+          23.63,
+          52.4,
+          66.87
+        ],
+        "mean_rgb_final": [
+          232.98,
+          205.6,
+          190.17
+        ]
+      },
+      "expected_transform": "horizontal mirror of RGB-inverted original, then Gaussian Blur radius ~1.5 px, overwritten by GIMP's PNG exporter",
+      "verification": {
+        "file_changed": true,
+        "same_dimensions": true,
+        "inverted_mirrored_blur_match_mae": 2.332,
+        "inverted_mirrored_sharp_mae": 5.097,
+        "blur_softens_edges": true
+      }
+    }
+  }
+}

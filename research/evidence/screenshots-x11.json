@@ -1,0 +1,114 @@
+{
+ "backend": "x11",
+ "title": "Hybrid Probe X11",
+ "methods": {
+  "A_pillow_imagegrab": {
+   "ok": false,
+   "error": "OSError('X get_image failed: error 8 (73, 0, 1080)')"
+  },
+  "B_xwd_root": {
+   "xwd": {
+    "first": {
+     "cmd": [
+      "xwd",
+      "-root",
+      "-silent",
+      "-out",
+      "/tmp/hybrid-probe/root-x11.xwd"
+     ],
+     "returncode": 1,
+     "stdout": "",
+     "stderr": "X Error of failed request:  BadMatch (invalid parameter attributes)\n  Major opcode of failed request:  73 (X_GetImage)\n  Serial number of failed request:  35\n  Current serial number in output stream:  35\n",
+     "seconds": 0.01
+    },
+    "retry_no_silent": {
+     "cmd": [
+      "xwd",
+      "-root",
+      "-out",
+      "/tmp/hybrid-probe/root-x11.xwd"
+     ],
+     "returncode": 1,
+     "stdout": "",
+     "stderr": "X Error of failed request:  BadMatch (invalid parameter attributes)\n  Major opcode of failed request:  73 (X_GetImage)\n  Serial number of failed request:  37\n  Current serial number in output stream:  37\n",
+     "seconds": 0.01
+    }
+   },
+   "xwd_file": null,
+   "xwd_bytes": 0,
+   "ok": false
+  },
+  "C_xwd_window": {
+   "window_id": "6291463",
+   "xwd": {
+    "cmd": [
+     "xwd",
+     "-id",
+     "6291463",
+     "-silent",
+     "-out",
+     "/tmp/hybrid-probe/win-x11.xwd"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.01
+   },
+   "ok": true,
+   "xwd_info": {
+    "width": 560,
+    "height": 420,
+    "depth": 24,
+    "bpp": 32,
+    "byte_order": 0,
+    "window_x": 686,
+    "window_y": 357,
+    "window_name": "Hybrid Probe X11",
+    "bytes_per_line": 2240
+   },
+   "path": "<repo>/research/evidence/shot-x11-xwd-window.png",
+   "size": [
+    560,
+    420
+   ],
+   "mean_rgb": [
+    240.05,
+    240.83,
+    241.88
+   ],
+   "nonblack_fraction": 1.0,
+   "content_bbox": [
+    0,
+    0,
+    560,
+    420
+   ]
+  },
+  "D_grim": {
+   "cmd": [
+    "grim",
+    "<repo>/research/evidence/shot-x11-grim.png"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr": "compositor doesn't support wlr-screencopy-unstable-v1\n",
+   "seconds": 0.0,
+   "ok": false
+  },
+  "E_weston_screenshooter": {
+   "cmd": [
+    "weston-screenshooter"
+   ],
+   "returncode": -11,
+   "stdout": "",
+   "stderr": "",
+   "seconds": 0.0,
+   "ok": false,
+   "produced": []
+  }
+ },
+ "x_window_id": "6291463",
+ "ok_methods": [
+  "C_xwd_window"
+ ]
+}

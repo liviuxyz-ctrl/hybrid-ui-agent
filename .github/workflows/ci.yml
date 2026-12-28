@@ -1,0 +1,44 @@
+name: Test agent core
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest pillow
+      - name: Compile package
+        run: python -m compileall -q src
+      - name: Run unit and simulation tests
+        env:
+          PYTHONPATH: src
+        run: python -m pytest tests -m "not integration" -q
+      - name: Run hybrid-verify self-test
+        run: python extensions/cua_hybrid_verify/selftest.py
+      - name: Confirm real GUI suites skip without a desktop
+        env:
+          PYTHONPATH: src
+        shell: bash
+        run: |
+          set +e
+          python -m pytest tests/test_integration_wsl.py tests/test_integration_wlroots.py -q
+          code=$?
+          echo "GUI suites collect exit code: $code"
+          # Pytest returns 5 when every collected module is skipped; that is the
+          # expected result on a headless GitHub runner without AT-SPI/Sway.
+          [ "$code" -eq 0 ] || [ "$code" -eq 5 ]
